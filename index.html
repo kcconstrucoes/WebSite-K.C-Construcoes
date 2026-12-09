@@ -50,7 +50,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset
 <script>document.documentElement.classList.add('js')</script>
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.96);border-bottom:1px solid #2c2c2c}
+.top{position:sticky;top:0;z-index:20;background:#0d0d0d;border-bottom:1px solid #2c2c2c}
 .top .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);margin-right:auto}
 .brand img{width:46px;height:46px}
@@ -104,14 +104,22 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero figure{margin:0;border:1px solid #3d3423;padding:10px;background:#141414}
 .show .frame{position:relative;aspect-ratio:1/1;overflow:hidden;background:#0d0d0d}
-.show .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;transform:scale(1.02)}
-.show .frame img:first-child{object-position:50% 30%}
-.show .frame img.on{opacity:1;animation:kenburns 8s ease-out both}
-.show .dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
-.show .dots span{width:22px;height:2px;background:#3a3a3a;transition:background .6s}
-.show .dots span.on{background:var(--gold)}
+.show .frame{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.show .frame.dragging{cursor:grabbing}
+.show .sl{position:absolute;inset:0;transform:translateX(calc(var(--x,1)*100% + var(--dx,0px)));visibility:hidden}
+.show .sl.vis{visibility:visible}
+.show .sl.anim{transition:transform 1.2s cubic-bezier(.22,.8,.2,1)}
+.show .sl img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;pointer-events:none}
+.show .sl:first-child img{object-position:50% 30%}
+.show .cap{padding:36px 16px 13px;text-decoration:none;cursor:pointer}
+.show .cap .tag{font-size:12px;padding:2px 8px}
+.show .cap h3{font-size:18px}
+.show .cap:hover h3{color:var(--gold2)}
+.show .cap:focus-visible{outline:3px solid var(--gold2);outline-offset:-3px}
+.show .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.show .dots span{width:16px;height:1px;background:#4a4a4a;transition:background .6s,width .6s}
+.show .dots span.on{background:var(--gold);width:24px}
 html:not(.js) .no-js-hide{display:none!important}
-@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.08)}}
 @media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero figure{max-width:520px}}
 @media(max-width:520px){.hero .logo{width:170px;margin-bottom:24px}}
 </style>
@@ -132,15 +140,8 @@ html:not(.js) .no-js-hide{display:none!important}
     </div>
     <figure class="show" aria-label="Fotos da K.C e das obras realizadas">
       <div class="frame">
-        <img class="on" src="assets/hero-kc.jpg" alt="Escritório da K.C Construções com logotipo na parede, projeto e maquete sobre a mesa">
-        <img src="assets/obras/ocean-beach-club.jpg" alt="" loading="lazy">
-        <img src="assets/obras/academia-gavioes.jpg" alt="" loading="lazy">
-        <img src="assets/obras/nls-copacabana.jpg" alt="" loading="lazy">
-        <img src="assets/obras/galpao-itaquaquecetuba.jpg" alt="" loading="lazy">
-        <img src="assets/obras/advanced-security.jpg" alt="" loading="lazy">
-        <img src="assets/obras/dome-residencial.jpg" alt="" loading="lazy">
-        <img src="assets/obras/academia-gavioes-abrigo.jpg" alt="" loading="lazy">
-        <img src="assets/obras/decorado-ocean.jpg" alt="" loading="lazy">
+        <div class="sl vis" style="--x:0"><img src="assets/hero-kc.jpg" alt="Escritório da K.C Construções com logotipo na parede, projeto e maquete sobre a mesa"></div>
+        <!-- as fotos das obras entram aqui automaticamente, a partir dos cases da aba Cases -->
       </div>
       <div class="dots no-js-hide" aria-hidden="true"></div>
     </figure>
@@ -470,12 +471,19 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
 .foot{border-top:1px solid #2c2c2c;padding:22px max(5vw,18px);color:#9a9a9a;font-size:14px}
 .foot .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .foot img{width:38px;height:38px}
+@media(max-width:759px){
+  .foot .wrap{flex-direction:column;align-items:flex-start;gap:6px}
+  .foot img{margin-bottom:8px}
+  .foot .f-id{display:contents}
+  .foot .f-sep{display:none}
+  .foot .f-line{display:block;white-space:nowrap;font-size:min(14px,3.3vw)}
+}
 </style>
 <footer class="foot">
   <div class="wrap">
     <img src="assets/kc-simbolo.png" alt="">
-    <span>K.C Construções, Reformas e Adequações | CNPJ: 52.948.837/0001-60 | Cajamar/SP</span>
-    <span>© <span id="ano">2026</span> · Desde 2023 · Seriedade e precisão em cada obra.</span>
+    <span class="f-id"><span class="f-line">K.C Construções, Reformas e Adequações</span><span class="f-sep"> | </span><span class="f-line">CNPJ: 52.948.837/0001-60 | Cajamar/SP</span></span>
+    <span class="f-line">© <span id="ano">2026</span> · Desde 2023 · Seriedade e Precisão em Cada Obra.</span>
   </div>
 </footer>
 
@@ -522,14 +530,66 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
     hero.toggle(id==='inicio');car.toggle(id==='cases');if(id==='clientes')counters.run();
   }
 
-  // ---------- Slideshow do Início ----------
+  // ---------- Início: vitrine discreta (escritório + obras dos Cases) ----------
   var hero=(function(){
-    var imgs=[].slice.call(document.querySelectorAll('.show .frame img')),dots=document.querySelector('.show .dots'),i=0,t=null;
-    imgs.forEach(function(){dots.appendChild(document.createElement('span'))});
-    var ds=[].slice.call(dots.children);
-    function go(n){imgs[i].classList.remove('on');ds[i].classList.remove('on');i=(n+imgs.length)%imgs.length;imgs[i].classList.add('on');ds[i].classList.add('on')}
-    go(0);
-    return{toggle:function(on){clearInterval(t);t=null;if(on&&!calm)t=setInterval(function(){go(i+1)},5000)}};
+    var frame=document.querySelector('.show .frame'),dotsBox=document.querySelector('.show .dots');
+    // monta um slide por case, com a mesma foto, OS e nome
+    [].slice.call(document.querySelectorAll('#carrossel .case')).forEach(function(c,k){
+      var img=c.querySelector('img'),sl=document.createElement('div');sl.className='sl';
+      sl.innerHTML='<img src="'+img.getAttribute('src')+'" alt="'+img.getAttribute('alt').replace(/"/g,'&quot;')+'" loading="lazy">'+
+        '<a class="cap" href="#cases" data-case="'+k+'" aria-label="Ver o case '+c.querySelector('h3').textContent+'">'+c.querySelector('.tag').outerHTML+c.querySelector('h3').outerHTML+'</a>';
+      frame.appendChild(sl);
+    });
+    var sl=[].slice.call(frame.querySelectorAll('.sl')),N=sl.length,i=0,t=null,on=false,hover=false,stopped=false;
+    sl.forEach(function(){dotsBox.appendChild(document.createElement('span'))});
+    var ds=[].slice.call(dotsBox.children);
+    function place(el,x,anim){el.classList.toggle('anim',!!anim);el.style.setProperty('--x',x);el.style.removeProperty('--dx');el.classList.add('vis')}
+    function mark(){
+      ds.forEach(function(d,k){d.classList.toggle('on',k===i)});
+      sl.forEach(function(el,k){var a=k===i;el.setAttribute('aria-hidden',!a);el.inert=!a});
+    }
+    function go(n,dir){
+      n=(n+N)%N;if(n===i)return;dir=dir||(n>i?1:-1);
+      var out=sl[i],inn=sl[n];
+      place(inn,dir,false);void inn.offsetWidth;           // entra pelo lado certo
+      place(inn,0,true);place(out,-dir,true);
+      var old=out;setTimeout(function(){if(old!==sl[i])old.classList.remove('vis')},1250);
+      i=n;mark();
+    }
+    function restart(){clearInterval(t);t=null;if(on&&!hover&&!stopped&&!calm)t=setInterval(function(){go(i+1,1)},9000)}
+    frame.addEventListener('mouseenter',function(){hover=true;restart()});
+    frame.addEventListener('mouseleave',function(){hover=false;restart()});
+    // arrastar com o dedo ou com o mouse
+    var x0=null,y0=0,dx=0,W=1,moved=false,horiz=null;
+    frame.addEventListener('pointerdown',function(e){if(e.button)return;x0=e.clientX;y0=e.clientY;dx=0;moved=false;horiz=null;W=frame.clientWidth});
+    frame.addEventListener('pointermove',function(e){
+      if(x0===null)return;dx=e.clientX-x0;var dy=e.clientY-y0;
+      if(horiz===null&&(Math.abs(dx)>6||Math.abs(dy)>6)){horiz=Math.abs(dx)>Math.abs(dy);if(horiz){try{frame.setPointerCapture(e.pointerId)}catch(_){}}}
+      if(!horiz)return;moved=true;frame.classList.add('dragging');
+      var nb=sl[(i+(dx<0?1:-1)+N)%N],other=sl[(i+(dx<0?-1:1)+N)%N];
+      sl[i].classList.remove('anim');sl[i].style.setProperty('--dx',dx+'px');
+      if(other!==nb&&other!==sl[i])other.classList.remove('vis');
+      place(nb,dx<0?1:-1,false);nb.style.setProperty('--dx',dx+'px');
+    });
+    function end(){
+      if(x0===null)return;x0=null;frame.classList.remove('dragging');if(!moved)return;
+      stopped=true;restart();                                 // parou de vez após arrastar
+      var dir=dx<0?1:-1,nb=sl[(i+dir+N)%N];
+      if(Math.abs(dx)>W*.18){
+        var out=sl[i];place(nb,0,true);place(out,-dir,true);
+        setTimeout(function(){if(out!==sl[i])out.classList.remove('vis')},1250);
+        i=(i+dir+N)%N;mark();
+      }else{place(sl[i],0,true);place(nb,dir,true);setTimeout(function(){if(nb!==sl[i])nb.classList.remove('vis')},1250)}
+    }
+    frame.addEventListener('pointerup',end);frame.addEventListener('pointercancel',end);
+    // clicar na legenda abre a aba Cases já naquela obra
+    frame.addEventListener('click',function(e){
+      var a=e.target.closest('.cap');if(!a)return;
+      if(moved){e.preventDefault();moved=false;return}
+      car.goTo(+a.dataset.case);
+    });
+    mark();
+    return{toggle:function(v){on=v;restart()}};
   })();
 
   // ---------- Vitrine Central de Cases ----------
