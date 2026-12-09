@@ -363,45 +363,40 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
 .stat small{display:block;margin-top:6px;color:#8f8f8f;font-size:13.5px;line-height:1.45}
 /* Clientes por Ano | Logotipos */
 .cl-tabs{display:flex;gap:8px;margin:6px 0 18px;flex-wrap:wrap}
-.cl-tabs button,.anos button{font:inherit;cursor:pointer;border-radius:3px;transition:background .3s,color .3s,border-color .3s}
+.cl-tabs button{font:inherit;cursor:pointer;border-radius:3px;transition:background .3s,color .3s,border-color .3s}
 .cl-tabs button{min-height:46px;padding:0 20px;background:transparent;color:var(--ink);border:1px solid var(--gold);font-weight:700;font-size:16px}
 .cl-tabs button[aria-selected="true"]{background:var(--gold);color:#111}
-.cl-tabs button:focus-visible,.anos button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.cl-tabs button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 .pages{overflow:hidden;transition:height .7s cubic-bezier(.22,.8,.2,1);touch-action:pan-y}
 .track{display:flex;align-items:flex-start;transition:transform .7s cubic-bezier(.22,.8,.2,1)}
 .pages[data-p="1"] .track{transform:translateX(-100%)}
 .pane{flex:0 0 100%;min-width:0}
-.anos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.anos button{min-height:38px;padding:0 16px;background:var(--panel);color:var(--mute);border:1px solid var(--line);font-size:15px}
-.anos button[aria-pressed="true"]{color:var(--gold2);border-color:var(--gold)}
 .logos-t{font-size:clamp(22px,2.4vw,28px);margin:2px 0 18px}
-.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.lc{background:var(--panel);border-top:3px solid var(--gold);min-height:130px;display:grid;place-items:center;padding:20px;text-align:center}
-.lc img{max-width:100%;max-height:70px;object-fit:contain;filter:grayscale(1) brightness(1.6) contrast(.9);opacity:.85;transition:filter .4s,opacity .4s}
-.lc:hover img{filter:none;opacity:1}
-.lc span{font-weight:700;font-size:17px;color:#d8d8d8;letter-spacing:.02em;transition:color .4s;overflow-wrap:anywhere}
-.lc:hover span{color:var(--gold2)}
-.logos.go .lc{animation:popIn .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k)*120ms)}
-@keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-@media(max-width:760px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}.lc{min-height:104px;padding:14px}.lc span{font-size:15px}}
-@media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lc{margin:0;background:var(--panel);border-top:2px solid var(--gold);display:flex;flex-direction:column;min-width:0}
+.lc .ph{aspect-ratio:16/10;overflow:hidden;background:#141414}
+.lc img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,.8,.2,1)}
+.lc:hover img{transform:scale(1.05)}
+.lc figcaption{padding:12px 10px 14px;text-align:center;font-weight:700;font-size:16px;line-height:1.3;color:var(--ink);overflow-wrap:break-word}
+.logos.go .lc{animation:riseIn .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k)*180ms)}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+@media(max-width:760px){.logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lc figcaption{font-size:14px;padding:10px 8px 12px}}
 </style>
 <section class="band alt" id="clientes">
   <div class="wrap">
-    <h2 class="title">Clientes Atendidos <span id="cl-ano">2026</span></h2>
+    <h2 class="title">Clientes Atendidos <span class="cl-ano">2026</span></h2>
     <div class="stats">
       <div class="stat rv"><b data-n="0" data-total="propostas">0</b><span>Propostas Emitidas</span><small data-anos="propostas"></small></div>
       <div class="stat rv"><b data-n="0" data-total="ordens">0</b><span>Ordens de Serviço Emitidas</span><small data-anos="ordens"></small></div>
       <div class="stat rv"><b data-n="4">4</b><span>Segmentos de Atuação</span><small>Residencial · Corporativo · Comercial · Industrial</small></div>
     </div>
     <div class="cl-tabs rv" role="tablist" aria-label="Clientes">
-      <button type="button" role="tab" id="tab-tabela" aria-controls="pane-tabela" aria-selected="true">Clientes por Ano</button>
-      <button type="button" role="tab" id="tab-logos" aria-controls="pane-logos" aria-selected="false" tabindex="-1">Logotipos</button>
+      <button type="button" role="tab" id="tab-tabela" aria-controls="pane-tabela" aria-selected="true">Clientes Atendidos <span class="cl-ano">2026</span></button>
+      <button type="button" role="tab" id="tab-logos" aria-controls="pane-logos" aria-selected="false" tabindex="-1">Principais Clientes</button>
     </div>
     <div class="pages rv" id="cl-pages" data-p="0">
       <div class="track">
         <div class="pane" id="pane-tabela" role="tabpanel" aria-labelledby="tab-tabela">
-          <div class="anos" role="group" aria-label="Ano"></div>
           <div class="tbl">
             <table>
               <thead><tr><th>OS</th><th>Cliente</th><th>Segmento</th><th>Descrição</th></tr></thead>
@@ -545,34 +540,32 @@ var METRAGEM = [
   { servico: 'Fiscalização Condominial',        valor: 3,        unidade: 'obras', legenda: 'Fiscalizadas' }
 ];
 
-// Clientes atendidos por ano: [OS, Cliente, Segmento, Descrição].
-// Para um ano novo, copie o bloco de 2026, troque o ano e as linhas. O botão do ano aparece sozinho.
-var CLIENTES_POR_ANO = {
-  2026: [
-    ['OS 02.2025',  'Ocean Beach Club Alphaville', 'Residencial / Corporativo',  'Reforma e Adequação de Espaço'],
-    ['OS 01.2026',  'Academia Gaviões',            'Residencial / Fitness',      'Reforma e Construção de Espaço'],
-    ['OS 03.2026',  'NLS Copacabana',              'Corporativo / Incorporação', 'Execução de Grande Porte'],
-    ['OS 04.2026',  'Galpão Itaquaquecetuba',      'Industrial',                 'Obra de Galpão Corporativo'],
-    ['OS 05.2026',  'Mais Viver',                  'Condominial',                'Fiscalização de Obra Condominial'],
-    ['OS 012.2026', 'Advanced Security',           'Corporativo / Segurança',    'Fiscalização Técnica de Reforma'],
-    ['OS 014.2026', 'DOME Residencial',            'Residencial / Incorporação', 'Execução de Grande Porte'],
-    ['OS 016.2026', 'Academia Gaviões',            'Residencial / Fitness',      'Abrigo Externo de Máquinas'],
-    ['OS 017.2026', 'Decorado Ocean',              'Residencial / Alto Padrão',  'Apartamento Decorado — Acabamento Premium']
-  ]
-};
+// Clientes atendidos no ano atual: [OS, Cliente, Segmento, Descrição].
+// Todo ano: troque ANO_ATUAL e zere a lista (deixe só os colchetes) para recomeçar.
+var ANO_ATUAL = 2026;
+var CLIENTES_DO_ANO = [
+  ['OS 02.2025',  'Ocean Beach Club Alphaville', 'Residencial / Corporativo',  'Reforma e Adequação de Espaço'],
+  ['OS 01.2026',  'Academia Gaviões',            'Residencial / Fitness',      'Reforma e Construção de Espaço'],
+  ['OS 03.2026',  'NLS Copacabana',              'Corporativo / Incorporação', 'Execução de Grande Porte'],
+  ['OS 04.2026',  'Galpão Itaquaquecetuba',      'Industrial',                 'Obra de Galpão Corporativo'],
+  ['OS 05.2026',  'Mais Viver',                  'Condominial',                'Fiscalização de Obra Condominial'],
+  ['OS 012.2026', 'Advanced Security',           'Corporativo / Segurança',    'Fiscalização Técnica de Reforma'],
+  ['OS 014.2026', 'DOME Residencial',            'Residencial / Incorporação', 'Execução de Grande Porte'],
+  ['OS 016.2026', 'Academia Gaviões',            'Residencial / Fitness',      'Abrigo Externo de Máquinas'],
+  ['OS 017.2026', 'Decorado Ocean',              'Residencial / Alto Padrão',  'Apartamento Decorado — Acabamento Premium']
+];
 
-// Logotipos do painel "Empresas que Confiam na K.C".
-// Coloque o arquivo em assets/clientes/ e escreva o nome dele em arquivo (ex.: 'mais-viver.png').
-// Enquanto arquivo estiver vazio (ou o arquivo não existir), o cartão mostra o nome do cliente.
-var LOGOTIPOS = [
-  { nome: 'Ocean Beach Club Alphaville', arquivo: '' },
-  { nome: 'Academia Gaviões',            arquivo: '' },
-  { nome: 'NLS Copacabana',              arquivo: '' },
-  { nome: 'Galpão Itaquaquecetuba',      arquivo: '' },
-  { nome: 'Mais Viver',                  arquivo: '' },
-  { nome: 'Advanced Security',           arquivo: '' },
-  { nome: 'DOME Residencial',            arquivo: '' },
-  { nome: 'Decorado Ocean',              arquivo: '' }
+// Principais Clientes (painel "Empresas que Confiam na K.C").
+// Para incluir um cliente: suba a imagem em assets/clientes/ (16:10, ex.: 640 × 400) e acrescente uma linha aqui.
+var PRINCIPAIS_CLIENTES = [
+  { arquivo: 'academia-gavioes.jpg',               nome: 'Academia Gaviões' },
+  { arquivo: 'advanced-security.jpg',              nome: 'Advanced Security' },
+  { arquivo: 'dome-incorporadora.jpg',             nome: 'Dome Incorporadora' },
+  { arquivo: 'nls-incorporadora.jpg',              nome: 'NLS Incorporadora' },
+  { arquivo: 'ocean-alpha-beach-club.jpg',         nome: 'Ocean Alpha Beach Club' },
+  { arquivo: 'oka-mamore.jpg',                     nome: 'Oka Mamoré' },
+  { arquivo: 'residencial-mais-viver-cajamar.jpg', nome: 'Residencial Mais Viver Cajamar' },
+  { arquivo: 'sinco-engenharia.jpg',               nome: 'Sinco Engenharia' }
 ];
 /* ===================================================================== */
 </script>
@@ -758,38 +751,38 @@ var LOGOTIPOS = [
     return{run:function(){items.forEach(function(it){countUp(it.el,it.v,1200,it.d)})}};
   })();
 
-  // ---------- Clientes por Ano ----------
+  // ---------- Clientes Atendidos (ano atual) ----------
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   (function(){
-    var anos=Object.keys(CLIENTES_POR_ANO).filter(function(a){return CLIENTES_POR_ANO[a]&&CLIENTES_POR_ANO[a].length}).sort().reverse();
-    var box=document.querySelector('#pane-tabela .anos'),tbody=document.querySelector('#pane-tabela tbody'),titulo=document.getElementById('cl-ano');
     var lab=['OS','Cliente','Segmento','Descrição'];
-    function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-    function mostra(a){
-      tbody.innerHTML=CLIENTES_POR_ANO[a].map(function(r){return'<tr>'+r.map(function(c,k){return'<td data-label="'+lab[k]+'">'+esc(c)+'</td>'}).join('')+'</tr>'}).join('');
-      [].slice.call(box.children).forEach(function(b){b.setAttribute('aria-pressed',b.textContent===a?'true':'false')});
-      titulo.textContent=a;if(window.__clAjusta)window.__clAjusta();
-    }
-    anos.forEach(function(a){var b=document.createElement('button');b.type='button';b.textContent=a;b.addEventListener('click',function(){mostra(a)});box.appendChild(b)});
-    if(anos.length)mostra(anos[0]);
+    document.querySelector('#pane-tabela tbody').innerHTML=CLIENTES_DO_ANO.map(function(r){return'<tr>'+r.map(function(c,k){return'<td data-label="'+lab[k]+'">'+esc(c)+'</td>'}).join('')+'</tr>'}).join('');
+    [].slice.call(document.querySelectorAll('.cl-ano')).forEach(function(el){el.textContent=ANO_ATUAL});
   })();
 
-  // ---------- Painéis: Clientes por Ano | Logotipos ----------
+  // ---------- Painéis: Clientes Atendidos | Principais Clientes ----------
   (function(){
     var pages=document.getElementById('cl-pages'),panes=[document.getElementById('pane-tabela'),document.getElementById('pane-logos')];
     var tabs=[document.getElementById('tab-tabela'),document.getElementById('tab-logos')],grid=document.querySelector('.logos'),atual=0;
-    LOGOTIPOS.forEach(function(l,k){
-      var c=document.createElement('div');c.className='lc';c.style.setProperty('--k',k);c.title=l.nome;
-      function texto(){c.innerHTML='<span>'+l.nome.replace(/[&<]/g,function(x){return x==='&'?'&amp;':'&lt;'})+'</span>'}
-      if(l.arquivo){var im=new Image();im.alt=l.nome;im.loading='lazy';im.onerror=texto;im.src='assets/clientes/'+l.arquivo;c.appendChild(im)}else texto();
-      grid.appendChild(c);
+    var cards=PRINCIPAIS_CLIENTES.map(function(c){
+      var f=document.createElement('figure');f.className='lc';
+      f.innerHTML='<div class="ph"><img src="assets/clientes/'+esc(c.arquivo)+'" alt="'+esc(c.nome)+'" width="640" height="400"></div><figcaption>'+esc(c.nome)+'</figcaption>';
+      grid.appendChild(f);return f;
     });
+    // ordem de entrada sorteada a cada abertura do painel
+    function anima(){
+      if(calm)return;
+      var ord=cards.map(function(_,k){return k});
+      for(var k=ord.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1)),t=ord[k];ord[k]=ord[r];ord[r]=t}
+      cards.forEach(function(c,k){c.style.setProperty('--k',ord[k])});
+      grid.classList.remove('go');void grid.offsetWidth;grid.classList.add('go');
+    }
     function ajusta(){if(!pages.offsetParent)return;pages.style.height=panes[atual].offsetHeight+'px'}
     window.__clAjusta=ajusta;
     function vai(n,foco){
       if(n===atual){ajusta();return}atual=n;pages.dataset.p=n;
       tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===n);t.tabIndex=k===n?0:-1});
       panes.forEach(function(p,k){p.inert=k!==n;p.setAttribute('aria-hidden',k!==n)});
-      if(n===1){grid.classList.remove('go');void grid.offsetWidth;grid.classList.add('go')}
+      if(n===1)anima();
       ajusta();if(foco)tabs[n].focus();
     }
     tabs.forEach(function(t,k){t.addEventListener('click',function(){vai(k)})});
@@ -804,7 +797,7 @@ var LOGOTIPOS = [
     panes[1].inert=true;panes[1].setAttribute('aria-hidden','true');
     if(window.ResizeObserver)new ResizeObserver(ajusta).observe(panes[0]),new ResizeObserver(ajusta).observe(panes[1]);
     window.addEventListener('resize',ajusta);
-    window.__clReset=function(){if(atual===1){grid.classList.remove('go');void grid.offsetWidth;grid.classList.add('go')}ajusta()};
+    window.__clReset=function(){if(atual===1)anima();ajusta()};
   })();
 
   window.addEventListener('hashchange',show);
