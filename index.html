@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K.C Construções WebSite</title>
+<meta name="claude:search" content="Site institucional de uma construtora de acabamento: drywall, gesso, revestimentos, reformas, adequações e fiscalização de obras. Segue o padrão do catálogo da empresa: fundo preto, cartões grafite com faixa dourada, fotos de obras, cases com desafio, solução e resultado, tabela de clientes e contato.">
+<meta name="description" content="K.C Construções, Reformas e Adequações — soluções técnicas em construção civil: drywall, gesso, revestimentos, fiscalização e acabamento. Cajamar, Barueri, Santana de Parnaíba e região.">
+<link rel="icon" href="assets/kc-simbolo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Gelasio:ital@1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: institucional, técnico, sóbrio — igual ao Catálogo de Serviços 2026 e à Apresentação RV.01.
+   IDEA: o site é o catálogo da K.C em formato web: as mesmas páginas, na mesma ordem.
+   PICTURE: fotos reais das obras e o escritório K.C da capa do catálogo.
+   COLOUR and TYPE: preto #0d0d0d, grafite #1f1f1f, dourado #c9a54a, branco; Calibri (Carlito) + Georgia itálico no slogan.
+   LAYOUT: faixas de largura total, títulos com fio fino, cartões com barra dourada no topo, rodapé de documento. */
+:root{color-scheme:dark;--bg:#0d0d0d;--panel:#1f1f1f;--panel2:#262626;--line:#3a3a3a;--gold:#c9a54a;--gold2:#dcbb67;--ink:#f3f3f3;--mute:#b8b8b8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Carlito,Calibri,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,96px) max(5vw,18px)}
+.title{font-size:clamp(30px,3.6vw,42px);padding-bottom:16px;border-bottom:1px solid #4a4a4a;margin-bottom:36px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.title span{color:var(--gold);font-size:.75em}
+.kicker{color:var(--gold);letter-spacing:.32em;text-transform:uppercase;font-size:14px}
+.slogan{font-family:Gelasio,Georgia,serif;font-style:italic;color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;background:var(--gold);color:#111;font-weight:700;text-decoration:none;border-radius:3px;white-space:nowrap}
+.btn:hover{background:var(--gold2)}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--gold)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.96);border-bottom:1px solid #2c2c2c}
+.top .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand img{width:46px;height:46px}
+.brand b{display:block;font-size:19px;letter-spacing:.06em}
+.brand small{display:block;color:var(--gold);font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+.nav{display:flex;gap:24px}
+.nav a{color:var(--mute);text-decoration:none;padding:10px 0;font-size:16px}
+.nav a:hover{color:var(--gold2)}
+@media(max-width:940px){.nav{order:3;width:100%;overflow-x:auto;gap:20px;border-top:1px solid #2c2c2c;padding-top:4px}.nav a{flex:none}}
+@media(max-width:520px){.top .btn{display:none}.top .wrap{gap:10px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="assets/kc-simbolo.png" alt=""><span><b>K.C CONSTRUÇÕES</b><small>Reformas e Adequações</small></span></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#quem-somos">Quem Somos</a><a href="#servicos">Serviços</a><a href="#diferenciais">Diferenciais</a><a href="#cases">Cases</a><a href="#clientes">Clientes</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="btn" href="#contato">Solicitar orçamento</a>
+  </div>
+</header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero .logo{width:min(300px,70%);margin-bottom:36px}
+.hero h1{font-size:clamp(38px,5vw,60px);margin:18px 0 26px}
+.hero .rule{width:min(380px,90%);height:2px;background:var(--gold);margin-bottom:22px}
+.hero .areas{letter-spacing:.12em;color:var(--ink);margin:0 0 14px}
+.hero .slogan{font-size:22px;margin:0 0 30px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px;padding:0;list-style:none}
+.seg li{border:1px solid var(--line);padding:6px 14px;font-size:15px;color:var(--mute)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero figure{margin:0;border:1px solid #3d3423;padding:10px;background:#141414}
+.hero figure img{display:block;width:100%;height:auto;aspect-ratio:1149/1300;object-fit:cover}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero figure{max-width:520px}}
+@media(max-width:520px){.hero .logo{width:170px;margin-bottom:24px}}
+</style>
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <img class="logo" src="assets/kc-logo-branco.png" alt="K.C Construções">
+      <div class="kicker">Reformas e Adequações</div>
+      <h1>Soluções Técnicas em Construção Civil</h1>
+      <div class="rule"></div>
+      <p class="areas">Drywall · Gesso · Revestimentos · Fiscalização · Acabamento</p>
+      <p class="slogan">"Simples e Resolutivo."</p>
+      <ul class="seg" aria-label="Segmentos atendidos"><li>Residenciais</li><li>Corporativos</li><li>Comerciais</li><li>Industriais</li></ul>
+      <div class="cta">
+        <a class="btn" href="https://wa.me/5511941385794?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20K.C%20Constru%C3%A7%C3%B5es%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar com o Comercial</a>
+        <a class="btn line" href="#cases">Ver obras realizadas</a>
+      </div>
+    </div>
+    <figure><img src="assets/hero-kc.jpg" alt="Escritório da K.C Construções com logotipo na parede, projeto e maquete sobre a mesa"></figure>
+  </div>
+</section>
+
+<style>
+.alt{background:#141414;border-block:1px solid #262626}
+.qs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);align-items:start}
+.qs p{color:var(--mute);margin:0 0 16px;text-align:justify;hyphens:auto}
+.quote{border-left:2px solid var(--gold);padding:6px 0 6px 20px;margin:24px 0 0;font-family:Gelasio,Georgia,serif;font-style:italic;color:var(--ink);font-size:18px}
+.qs img{width:100%;height:auto;display:block;border:1px solid #3d3423}
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.pil div{border:1px solid var(--gold);padding:20px;text-align:center}
+.pil h3{font-size:18px;margin-bottom:8px}.pil p{margin:0;color:var(--mute);font-size:15px;text-align:center}
+.mv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.mv div{background:var(--panel);border-top:4px solid var(--gold);padding:22px}
+.mv h3{font-size:19px;margin-bottom:8px}.mv p{margin:0;color:var(--mute);font-size:15.5px;text-align:left}
+@media(max-width:880px){.qs,.pil,.mv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="quem-somos">
+  <div class="wrap">
+    <h2 class="title">Quem Somos</h2>
+    <div class="qs">
+      <div>
+        <p>A K.C Construções, Reformas e Adequações é uma empresa especializada em soluções técnicas de construção civil, atuando em projetos residenciais, corporativos, comerciais e industriais em todo o estado de São Paulo.</p>
+        <p>Fundada com o propósito de transformar eficiência, seriedade e transparência em padrão de mercado, a empresa se consolidou pela entrega técnica precisa e pelo comprometimento com prazos e qualidade.</p>
+        <p>Com experiência em obras de acabamento em gesso e drywall, a K.C atua com foco em planejamento, execução e transparência de projeto, unindo tecnologia, gestão profissional e controle de qualidade em todas as etapas.</p>
+        <p class="quote">"A K.C Construções é o reflexo de uma trajetória construída com seriedade, técnica e propósito — cada obra é a confirmação do nosso compromisso com o resultado."</p>
+      </div>
+      <img src="assets/quem-somos.jpg" alt="Mesa de trabalho da K.C Construções com plantas, capacete e caneca com o logotipo" loading="lazy">
+    </div>
+    <div class="pil">
+      <div><h3>Gestão Técnica Direta</h3><p>Responsável técnico presente em todas as etapas.</p></div>
+      <div><h3>Processos Eficientes</h3><p>Metodologia própria com eliminação de retrabalhos.</p></div>
+      <div><h3>Comprometimento Real</h3><p>Prazos e metas cumpridos com responsabilidade total.</p></div>
+    </div>
+    <div class="mv">
+      <div><h3>Missão</h3><p>Entregar soluções eficientes que superem expectativas, com metodologias comprovadas, execução técnica especializada e transparência da proposta à entrega.</p></div>
+      <div><h3>Visão</h3><p>Ser referência em obras de acabamento pela confiabilidade, transparência e comprometimento com a entrega.</p></div>
+      <div><h3>Valores</h3><p>Transparência · Comprometimento · Excelência · Pontualidade e Responsabilidade · Simplicidade e Eficiência.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.card{background:var(--panel);border-top:6px solid var(--gold);padding:22px 24px 28px}
+.card h3{font-size:20px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px;min-height:2.4em;display:flex;align-items:end}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.areas4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:40px}
+.areas4 div{border:1px solid var(--line);padding:20px 22px}
+.areas4 h3{font-size:18px;color:var(--gold2);margin-bottom:8px}
+.areas4 p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:1000px){.cards,.areas4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards,.areas4{grid-template-columns:minmax(0,1fr)}.card h3{min-height:0}}
+</style>
+<section class="band" id="servicos">
+  <div class="wrap">
+    <h2 class="title">Portfólio de Serviços</h2>
+    <div class="cards">
+      <article class="card"><h3>Forro de Drywall</h3><p>Execução de forros em drywall com acabamento preciso em qualquer tipo de ambiente.</p></article>
+      <article class="card"><h3>Divisórias de Drywall</h3><p>Divisórias simples e duplas com opções acústicas e estruturais, para ambientes residenciais, corporativos e industriais.</p></article>
+      <article class="card"><h3>Isolamento Acústico</h3><p>Tratamento acústico integrado ao sistema drywall com materiais de alta performance e instalação especializada.</p></article>
+      <article class="card"><h3>Sancas</h3><p>Execução de sancas abertas e fechadas em gesso e drywall, com precisão geométrica e integração com iluminação.</p></article>
+      <article class="card"><h3>Gesso Liso</h3><p>Aplicação de gesso liso em paredes e tetos com acabamento de alto nível, pronto para pintura final.</p></article>
+      <article class="card"><h3>Chapisco e Reboco</h3><p>Preparação e revestimento de base em alvenaria com chapisco e reboco técnico conforme normas ABNT.</p></article>
+      <article class="card"><h3>Assentamento de Piso e Azulejos</h3><p>Assentamento com nivelamento milimétrico, rejunte e acabamento perfeito em pisos e revestimentos cerâmicos.</p></article>
+      <article class="card"><h3>Fiscalização Condominial</h3><p>Gestão e fiscalização técnica de obras em condomínios e empreendimentos, garantindo qualidade e conformidade.</p></article>
+    </div>
+    <div class="areas4">
+      <div><h3>Construção Civil</h3><p>Obras comerciais, industriais, corporativas, residenciais e incorporações, com gestão rigorosa de cronogramas.</p></div>
+      <div><h3>Reformas e Adequações</h3><p>Modernização de empreendimentos, retrofit de edifícios existentes e adequação de instalações.</p></div>
+      <div><h3>Gerenciamento Técnico</h3><p>Gestão de cronogramas e orçamentos, controle de qualidade e coordenação de fornecedores.</p></div>
+      <div><h3>Consultoria Especializada</h3><p>Adequação às normas técnicas (ABNT), novas implantações e soluções práticas.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dif{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dif>div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;background:var(--panel);padding:26px}
+.dif .n{width:56px;height:56px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:24px;font-weight:700}
+.dif h3{font-size:20px;margin-bottom:6px}.dif p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:760px){.dif{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="diferenciais">
+  <div class="wrap">
+    <h2 class="title">Diferenciais Competitivos</h2>
+    <div class="dif">
+      <div><span class="n" aria-hidden="true">1</span><div><h3>Gestão Técnica Direta</h3><p>Todas as etapas são acompanhadas pelo responsável técnico, garantindo decisões rápidas, alinhamento preciso e total controle sobre o resultado final.</p></div></div>
+      <div><span class="n" aria-hidden="true">2</span><div><h3>Processos Eficientes</h3><p>Metodologia própria que otimiza tempo, elimina retrabalhos e garante entregas dentro do prazo.</p></div></div>
+      <div><span class="n" aria-hidden="true">3</span><div><h3>Atendimento Personalizado</h3><p>Flexibilidade para atender demandas específicas, com soluções sob medida para cada cliente e projeto.</p></div></div>
+      <div><span class="n" aria-hidden="true">4</span><div><h3>Segurança e Conformidade</h3><p>Equipe treinada conforme a NR 18, controle de EPIs conforme a NR 6 e execução de acordo com as normas ABNT.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{background:var(--panel);display:flex;flex-direction:column}
+.case img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:3px solid var(--gold)}
+.case .body{padding:22px 24px 26px}
+.tag{display:inline-block;background:var(--gold);color:#111;font-weight:700;font-size:13px;padding:3px 10px;margin-right:10px;white-space:nowrap}
+.case h3{display:inline;font-size:21px;vertical-align:middle}
+.case .meta{color:var(--mute);font-size:14px;margin:10px 0 16px}
+.dsr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dsr div{border-top:2px solid var(--line);padding-top:8px}
+.dsr div:nth-child(1){border-color:#8a8a8a}.dsr div:nth-child(2){border-color:var(--gold)}.dsr div:nth-child(3){border-color:#e6e6e6}
+.dsr b{display:block;font-size:14px;margin-bottom:4px}
+.dsr p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.5}
+@media(max-width:900px){.cases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.dsr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="cases">
+  <div class="wrap">
+    <h2 class="title">Cases de Sucesso <span>Resultados concretos</span></h2>
+    <div class="cases">
+      <article class="case"><img src="assets/obras/ocean-beach-club.jpg" alt="Ocean Beach Club Alphaville após a adequação" loading="lazy"><div class="body"><span class="tag">OS 02.2025</span><h3>Ocean Beach Club Alphaville</h3><div class="meta">Residencial / Corporativo · Reforma e adequação de espaço</div><div class="dsr"><div><b>Desafio</b><p>Adequação ágil, sem interromper as atividades do local, em 20 dias corridos.</p></div><div><b>Solução</b><p>Planejamento por fases, cronograma semanal alinhado à operação e revezamento de turnos.</p></div><div><b>Resultado</b><p>Entrega no prazo, com qualidade técnica e mínimo impacto operacional.</p></div></div></div></article>
+      <article class="case"><img src="assets/obras/academia-gavioes.jpg" alt="Academia Gaviões finalizada" loading="lazy"><div class="body"><span class="tag">OS 01.2026</span><h3>Academia Gaviões</h3><div class="meta">Residencial / Fitness · Reforma e construção de espaço</div><div class="dsr"><div><b>Desafio</b><p>Adequação de ambiente com diversas equipes multidisciplinares.</p></div><div><b>Solução</b><p>Execução planejada com comunicação direta com os outros empreiteiros.</p></div><div><b>Resultado</b><p>Entrega no prazo, com qualidade técnica e mínimo impacto operacional.</p></div></div></div></article>
+      <article class="case"><img src="assets/obras/nls-copacabana.jpg" alt="Obra NLS Copacabana em andamento" loading="lazy"><div class="body"><span class="tag">OS 03.2026</span><h3>NLS Copacabana</h3><div class="meta">Corporativo / Incorporação · Execução de grande porte</div><div class="dsr"><div><b>Desafio</b><p>Alto volume, múltiplas frentes simultâneas e prazo rígido de entrega.</p></div><div><b>Solução</b><p>Gestão técnica direta, equipes segmentadas por área e controle semanal de avanço.</p></div><div><b>Resultado</b><p>Desenvolvimento dentro do cronograma, com qualidade e transparência.</p></div></div></div></article>
+      <article class="case"><img src="assets/obras/galpao-itaquaquecetuba.jpg" alt="Galpão em Itaquaquecetuba concluído" loading="lazy"><div class="body"><span class="tag">OS 04.2026</span><h3>Galpão Itaquaquecetuba</h3><div class="meta">Industrial · Obra de galpão corporativo</div><div class="dsr"><div><b>Desafio</b><p>Logística complexa e acesso restrito a materiais.</p></div><div><b>Solução</b><p>Cronograma adaptado à operação industrial e coordenação rigorosa de fornecedores.</p></div><div><b>Resultado</b><p>Obra concluída dentro do prazo e do orçamento estabelecidos.</p></div></div></div></article>
+      <article class="case"><img src="assets/obras/advanced-security.jpg" alt="Recepção da Advanced Security após a reforma" loading="lazy"><div class="body"><span class="tag">OS 012.2026</span><h3>Advanced Security</h3><div class="meta">Corporativo / Segurança · Fiscalização técnica de reforma</div><div class="dsr"><div><b>Desafio</b><p>Obra corporativa com exigência técnica elevada e requisitos do segmento.</p></div><div><b>Solução</b><p>Responsável técnico dedicado, vistorias programadas e registro fotográfico.</p></div><div><b>Resultado</b><p>Conformidade total com as especificações e entrega sem pendências.</p></div></div></div></article>
+      <article class="case"><img src="assets/obras/dome-residencial.jpg" alt="Estrutura de drywall na obra DOME Residencial" loading="lazy"><div class="body"><span class="tag">OS 014.2026</span><h3>DOME Residencial</h3><div class="meta">Residencial / Incorporação · Execução de grande porte</div><div class="dsr"><div><b>Desafio</b><p>Unidade residencial com alto padrão de acabamento e vistoria de qualidade.</p></div><div><b>Solução</b><p>Equipe especializada em acabamentos, com controle de qualidade em cada etapa.</p></div><div><b>Resultado</b><p>Entrega com acabamento premium e total satisfação do cliente.</p></div></div></div></article>
+      <article class="case"><img src="assets/obras/academia-gavioes-abrigo.jpg" alt="Fachada da Academia Gaviões com o abrigo externo de máquinas" loading="lazy"><div class="body"><span class="tag">OS 016.2026</span><h3>Academia Gaviões</h3><div class="meta">Residencial / Fitness · Abrigo externo de máquinas</div><div class="dsr"><div><b>Desafio</b><p>Expansão do escopo após a OS 01.2026, com novas demandas.</p></div><div><b>Solução</b><p>Conhecimento do ambiente aproveitado para uma execução ágil e assertiva.</p></div><div><b>Resultado</b><p>Cliente recorrente — reflexo da confiança construída na primeira entrega.</p></div></div></div></article>
+      <article class="case"><img src="assets/obras/decorado-ocean.jpg" alt="Apartamento Decorado Ocean com forro e iluminação finalizados" loading="lazy"><div class="body"><span class="tag">OS 017.2026</span><h3>Decorado Ocean</h3><div class="meta">Residencial / Alto Padrão · Acabamento premium</div><div class="dsr"><div><b>Desafio</b><p>Acabamentos em apartamento decorado com padrão de excelência elevado.</p></div><div><b>Solução</b><p>Equipe selecionada para acabamentos finos, com supervisão técnica em cada detalhe.</p></div><div><b>Resultado</b><p>Qualidade visual e técnica compatível com o alto padrão do empreendimento.</p></div></div></div></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.tbl{overflow-x:auto;border:1px solid #2c2c2c}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{background:var(--gold);color:#111;text-align:left;padding:12px 16px;white-space:nowrap}
+td{padding:12px 16px;border-top:1px solid #2c2c2c;color:var(--ink)}
+tbody tr:nth-child(odd){background:#191919}tbody tr:nth-child(even){background:#222}
+td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
+.foot-note{text-align:center;color:var(--gold);font-style:italic;margin:18px 0 0;font-family:Gelasio,Georgia,serif}
+.rel{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;color:var(--mute)}
+.rel p{margin:0}
+.rel strong{color:var(--ink)}
+@media(max-width:760px){.rel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="clientes">
+  <div class="wrap">
+    <h2 class="title">Clientes Atendidos <span>2026</span></h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>OS</th><th>Cliente</th><th>Segmento</th><th>Descrição</th></tr></thead>
+        <tbody>
+          <tr><td>OS 02.2025</td><td>Ocean Beach Club Alphaville</td><td>Residencial / Corporativo</td><td>Reforma e adequação de espaço</td></tr>
+          <tr><td>OS 01.2026</td><td>Academia Gaviões</td><td>Residencial / Fitness</td><td>Reforma e construção de espaço</td></tr>
+          <tr><td>OS 03.2026</td><td>NLS Copacabana</td><td>Corporativo / Incorporação</td><td>Execução de grande porte</td></tr>
+          <tr><td>OS 04.2026</td><td>Galpão Itaquaquecetuba</td><td>Industrial</td><td>Obra de galpão corporativo</td></tr>
+          <tr><td>OS 05.2026</td><td>Mais Viver</td><td>Condominial</td><td>Fiscalização de obra condominial</td></tr>
+          <tr><td>OS 012.2026</td><td>Advanced Security</td><td>Corporativo / Segurança</td><td>Fiscalização técnica de reforma</td></tr>
+          <tr><td>OS 014.2026</td><td>DOME Residencial</td><td>Residencial / Incorporação</td><td>Execução de grande porte</td></tr>
+          <tr><td>OS 016.2026</td><td>Academia Gaviões</td><td>Residencial / Fitness</td><td>Abrigo externo de máquinas</td></tr>
+          <tr><td>OS 017.2026</td><td>Decorado Ocean</td><td>Residencial / Alto Padrão</td><td>Apartamento decorado — acabamento premium</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot-note">Ordens de serviço · clientes recorrentes · múltiplos segmentos</p>
+    <div class="rel">
+      <p><strong>Parcerias estratégicas de longo prazo.</strong> A K.C Construções constrói mais do que obras — constrói relações de confiança. Cada cliente é tratado como parceiro de jornada, com quem compartilhamos planejamento, decisões e resultados.</p>
+      <p>Grande parte dos contratos surge de relacionamentos contínuos e indicações espontâneas. Mantemos acompanhamento e suporte pós-obra. Depoimentos e referências estão disponíveis mediante solicitação.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{text-align:center}
+.contact .logo{width:220px;margin:0 auto 26px;display:block}
+.contact h2{font-size:clamp(32px,4vw,46px)}
+.contact .slogan{font-size:20px;margin:12px 0 10px}
+.contact .lead{color:var(--mute);max-width:46em;margin:0 auto 40px}
+.ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.ch a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 14px;background:var(--panel);text-decoration:none;color:var(--ink);border-bottom:3px solid transparent}
+.ch a:hover{border-bottom-color:var(--gold)}
+.ch svg{width:40px;height:40px;color:var(--gold)}
+.ch small{color:var(--gold);letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+.ch span{overflow-wrap:anywhere;font-size:16px}
+.where{margin:30px 0 0;color:var(--mute)}
+@media(max-width:860px){.ch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.ch{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <img class="logo" src="assets/kc-logo-branco.png" alt="K.C Construções">
+    <h2>Vamos Construir Juntos</h2>
+    <p class="slogan">"Simples e Resolutivo."</p>
+    <p class="lead">Envie seu projeto ou fale com o nosso comercial. A K.C está preparada para ser seu parceiro técnico na execução de obras que exigem excelência, segurança e resultados mensuráveis.</p>
+    <div class="ch">
+      <a href="https://wa.me/5511941385794?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20K.C%20Constru%C3%A7%C3%B5es%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><small>Comercial</small><span>(11) 9.4138-5794</span></a>
+      <a href="mailto:kcconstrucoes@hotmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><small>E-mail</small><span>kcconstrucoes@hotmail.com</span></a>
+      <a href="https://www.instagram.com/_kc.construcoes/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><small>Instagram</small><span>@_kc.construcoes</span></a>
+      <a href="https://www.linkedin.com/company/kc-construcoes-reformas-adequacoes/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><small>LinkedIn</small><span>kc-construcoes-reformas-adequacoes</span></a>
+    </div>
+    <p class="where">Atuação em Cajamar, Barueri, Santana de Parnaíba e região.</p>
+  </div>
+</section>
+
+<style>
+.foot{border-top:1px solid #2c2c2c;padding:22px max(5vw,18px);color:#9a9a9a;font-size:14px}
+.foot .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.foot img{width:38px;height:38px}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/kc-simbolo.png" alt="">
+    <span>K.C Construções, Reformas e Adequações | CNPJ: 52.948.837/0001-60 | Cajamar/SP</span>
+    <span>© <span id="ano">2026</span> · Seriedade e precisão em cada obra.</span>
+  </div>
+</footer>
+
+<script>{const a=document.getElementById('ano');if(a)a.textContent=new Date().getFullYear();}</script>
+</body>
+</html>
