@@ -23,8 +23,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Carlito,Calibr
 h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;font-weight:700}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(56px,7vw,96px) max(5vw,18px)}
-.title{font-size:clamp(30px,3.6vw,42px);padding-bottom:16px;border-bottom:1px solid #4a4a4a;margin-bottom:36px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.title{position:relative;font-size:clamp(30px,3.6vw,42px);padding-bottom:16px;margin-bottom:36px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
 .title span{color:var(--gold);font-size:.75em}
+.title::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#4a4a4a;transform-origin:left center}
+.js main>section.on .title::after{animation:drawLine 1s cubic-bezier(.4,0,.2,1) .1s both}
+@keyframes drawLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* Regra geral: textos longos quebram linha em vez de criar rolagem lateral */
+p,h1,h2,h3,td,span,a{overflow-wrap:break-word}
 .kicker{color:var(--gold);letter-spacing:.32em;text-transform:uppercase;font-size:14px}
 .slogan{font-family:Gelasio,Georgia,serif;font-style:italic;color:var(--gold2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;background:var(--gold);color:#111;font-weight:700;text-decoration:none;border-radius:3px;white-space:nowrap}
@@ -250,56 +255,74 @@ html:not(.js) .no-js-hide{display:none!important}
 .dsr p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.5}
 @media(max-width:900px){.cases{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.dsr{grid-template-columns:minmax(0,1fr)}}
-/* Carrossel (com JavaScript): um case por vez */
-.js .cases{display:grid;grid-template-columns:minmax(0,1fr);gap:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.js .case{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
-.js .case.on{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s}
-.js .case .ph{border-bottom:0;border-right:3px solid var(--gold);min-height:460px;position:relative}
-.js .case .ph img{position:absolute;inset:0;height:100%;aspect-ratio:auto;-webkit-user-drag:none}
-.js .case.on .ph img{animation:kenburns 9s ease-out both}
-.js .case .body{padding:34px 34px 36px;display:flex;flex-direction:column;justify-content:center}
-.js .case h3{display:block;font-size:26px;margin-top:14px}
-.js .case .tag{align-self:flex-start}
-.js .case .dsr{grid-template-columns:minmax(0,1fr);gap:16px}
-.js .case .dsr p{font-size:15.5px}
-.car-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
-.car-ctrl button.arw{width:46px;height:46px;border:1px solid #5a4a26;background:transparent;color:var(--gold);border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:border-color .3s,background .3s}
-.car-ctrl button.arw:hover{border-color:var(--gold);background:rgba(201,165,74,.08)}
-.car-ctrl button.arw svg{width:20px;height:20px}
-.car-dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
-.car-dots button{width:26px;height:26px;border:0;background:transparent;cursor:pointer;padding:0;display:grid;place-items:center}
-.car-dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:#4a4a4a;transition:background .4s,transform .4s}
-.car-dots button[aria-current="true"]::before{background:var(--gold);transform:scale(1.25)}
-.car-count{color:var(--mute);font-size:14px;letter-spacing:.12em;min-width:5em;text-align:center}
-.car-ctrl button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
-@media(max-width:900px){
-  .js .case{grid-template-columns:minmax(0,1fr)}
-  .js .case .ph{border-right:0;border-bottom:3px solid var(--gold);min-height:0;aspect-ratio:16/10}
-  .js .case .body{padding:22px 22px 26px;justify-content:flex-start}
-  .js .case h3{font-size:22px}
-  .js .case .dsr{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+/* Legenda sobre a foto (com ou sem JavaScript) */
+.case .ph{position:relative}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.55) 55%,transparent);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.cap .tag{margin:0}
+.cap h3{display:block;color:#fff;font-size:21px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.case .body .meta{margin-top:0}
+
+/* Vitrine Central (com JavaScript) */
+.js .cases{display:block;position:relative;container-type:inline-size;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden;
+  --w:60cqw;--off:calc(var(--w)*.89 + 2.5cqw);height:calc(var(--w)*.625 + 14px + 36px);padding-top:18px}
+.js .case{position:absolute;top:18px;left:50%;width:var(--w);background:transparent;padding:6px;border:1px solid transparent;
+  transform:translateX(-50%) translateX(calc(var(--off)*var(--pos,3))) scale(.78);opacity:0;visibility:hidden;filter:grayscale(.7) brightness(.75);
+  transition:transform .9s cubic-bezier(.22,.8,.2,1),opacity .9s cubic-bezier(.22,.8,.2,1),filter .9s ease,border-color .9s ease,box-shadow .9s ease,visibility 0s linear .9s}
+.js .case.is-prev,.js .case.is-next{opacity:.38;visibility:visible;cursor:pointer;transition-delay:0s}
+.js .case.is-prev{--pos:-1}.js .case.is-next{--pos:1}
+.js .case.is-active{--pos:0;transform:translateX(-50%) scale(1);opacity:1;visibility:visible;filter:none;border-color:var(--gold);box-shadow:0 22px 50px rgba(0,0,0,.65);transition-delay:0s;z-index:2}
+.js .case.is-prev:hover,.js .case.is-next:hover{opacity:.6}
+.js .case .ph{border:0;aspect-ratio:16/10;overflow:hidden}
+.js .case .ph img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;-webkit-user-drag:none}
+.js .case.is-active .ph img{animation:zoomIn 6s ease-out both}
+@keyframes zoomIn{from{transform:scale(1)}to{transform:scale(1.06)}}
+.js .case .body{display:none}
+.js .case:not(.is-active) .cap{opacity:0;transition:opacity .5s}
+.js .case.is-active .cap{opacity:1;transition:opacity .6s .35s}
+.js .cap h3{font-size:clamp(18px,2.2cqw,26px)}
+.vit-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
+.vit-ctrl button.arw{width:46px;height:46px;flex:none;border:1px solid #5a4a26;background:transparent;color:var(--gold);border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:border-color .3s,background .3s}
+.vit-ctrl button.arw:hover{border-color:var(--gold);background:rgba(201,165,74,.08)}
+.vit-ctrl button.arw svg{width:20px;height:20px}
+.vit-dots{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.vit-dots button{height:30px;width:30px;border:0;background:transparent;cursor:pointer;padding:0;display:grid;place-items:center;transition:width .5s cubic-bezier(.22,.8,.2,1)}
+.vit-dots button::before{content:"";width:18px;height:2px;background:#4a4a4a;transition:width .5s cubic-bezier(.22,.8,.2,1),background .5s}
+.vit-dots button[aria-current="true"]{width:46px}
+.vit-dots button[aria-current="true"]::before{width:38px;background:var(--gold)}
+.vit-ctrl button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.vit-info{text-align:center;margin-top:28px}
+.vit-info .meta{color:var(--mute);font-size:15px;margin:12px 0 26px}
+.vit-info .dsr{text-align:left;gap:14px}
+.vit-info .dsr>div{background:var(--panel);padding:16px 18px 18px;border-top-width:3px;animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) both}
+.vit-info .dsr>div:nth-child(2){animation-delay:.12s}.vit-info .dsr>div:nth-child(3){animation-delay:.24s}
+.vit-info .dsr p{font-size:15.5px}
+@media(max-width:760px){
+  .js .cases{--w:82cqw}
+  .js .cap{padding:34px 12px 10px}
+  .js .cap h3{font-size:17px}
+  .vit-info .dsr{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:520px){.js .case .dsr{grid-template-columns:minmax(0,1fr)}.car-count{display:none}.car-ctrl{gap:10px}}
+@media(max-width:420px){.vit-ctrl{gap:6px}.vit-dots button{width:22px}.vit-dots button::before{width:12px}.vit-dots button[aria-current="true"]{width:34px}.vit-dots button[aria-current="true"]::before{width:28px}}
 </style>
 <section class="band" id="cases">
   <div class="wrap">
     <h2 class="title">Cases de Sucesso <span>Resultados Concretos</span></h2>
-    <div class="cases" id="carrossel" aria-roledescription="carrossel" aria-label="Cases de Sucesso" tabindex="-1">
-      <article class="case"><div class="ph"><img src="assets/obras/ocean-beach-club.jpg" alt="Ocean Beach Club Alphaville após a adequação" loading="lazy"></div><div class="body"><span class="tag">OS 02.2025</span><h3>Ocean Beach Club Alphaville</h3><div class="meta">Residencial / Corporativo · Reforma e Adequação de Espaço</div><div class="dsr"><div><b>Desafio</b><p>Adequação ágil, sem interromper as atividades do local, em 20 dias corridos.</p></div><div><b>Solução</b><p>Planejamento por fases, cronograma semanal alinhado à operação e revezamento de turnos.</p></div><div><b>Resultado</b><p>Entrega no prazo, com qualidade técnica e mínimo impacto operacional.</p></div></div></div></article>
-      <article class="case"><div class="ph"><img src="assets/obras/academia-gavioes.jpg" alt="Academia Gaviões finalizada" loading="lazy"></div><div class="body"><span class="tag">OS 01.2026</span><h3>Academia Gaviões</h3><div class="meta">Residencial / Fitness · Reforma e Construção de Espaço</div><div class="dsr"><div><b>Desafio</b><p>Adequação de ambiente com diversas equipes multidisciplinares.</p></div><div><b>Solução</b><p>Execução planejada com comunicação direta com os outros empreiteiros.</p></div><div><b>Resultado</b><p>Entrega no prazo, com qualidade técnica e mínimo impacto operacional.</p></div></div></div></article>
-      <article class="case"><div class="ph"><img src="assets/obras/nls-copacabana.jpg" alt="Obra NLS Copacabana em andamento" loading="lazy"></div><div class="body"><span class="tag">OS 03.2026</span><h3>NLS Copacabana</h3><div class="meta">Corporativo / Incorporação · Execução de Grande Porte</div><div class="dsr"><div><b>Desafio</b><p>Alto volume, múltiplas frentes simultâneas e prazo rígido de entrega.</p></div><div><b>Solução</b><p>Gestão técnica direta, equipes segmentadas por área e controle semanal de avanço.</p></div><div><b>Resultado</b><p>Desenvolvimento dentro do cronograma, com qualidade e transparência.</p></div></div></div></article>
-      <article class="case"><div class="ph"><img src="assets/obras/galpao-itaquaquecetuba.jpg" alt="Galpão em Itaquaquecetuba concluído" loading="lazy"></div><div class="body"><span class="tag">OS 04.2026</span><h3>Galpão Itaquaquecetuba</h3><div class="meta">Industrial · Obra de Galpão Corporativo</div><div class="dsr"><div><b>Desafio</b><p>Logística complexa e acesso restrito a materiais.</p></div><div><b>Solução</b><p>Cronograma adaptado à operação industrial e coordenação rigorosa de fornecedores.</p></div><div><b>Resultado</b><p>Obra concluída dentro do prazo e do orçamento estabelecidos.</p></div></div></div></article>
-      <article class="case"><div class="ph"><img src="assets/obras/advanced-security.jpg" alt="Recepção da Advanced Security após a reforma" loading="lazy"></div><div class="body"><span class="tag">OS 012.2026</span><h3>Advanced Security</h3><div class="meta">Corporativo / Segurança · Fiscalização Técnica de Reforma</div><div class="dsr"><div><b>Desafio</b><p>Obra corporativa com exigência técnica elevada e requisitos do segmento.</p></div><div><b>Solução</b><p>Responsável técnico dedicado, vistorias programadas e registro fotográfico.</p></div><div><b>Resultado</b><p>Conformidade total com as especificações e entrega sem pendências.</p></div></div></div></article>
-      <article class="case"><div class="ph"><img src="assets/obras/dome-residencial.jpg" alt="Estrutura de drywall na obra DOME Residencial" loading="lazy"></div><div class="body"><span class="tag">OS 014.2026</span><h3>DOME Residencial</h3><div class="meta">Residencial / Incorporação · Execução de Grande Porte</div><div class="dsr"><div><b>Desafio</b><p>Unidade residencial com alto padrão de acabamento e vistoria de qualidade.</p></div><div><b>Solução</b><p>Equipe especializada em acabamentos, com controle de qualidade em cada etapa.</p></div><div><b>Resultado</b><p>Entrega com acabamento premium e total satisfação do cliente.</p></div></div></div></article>
-      <article class="case"><div class="ph"><img src="assets/obras/academia-gavioes-abrigo.jpg" alt="Fachada da Academia Gaviões com o abrigo externo de máquinas" loading="lazy"></div><div class="body"><span class="tag">OS 016.2026</span><h3>Academia Gaviões</h3><div class="meta">Residencial / Fitness · Abrigo Externo de Máquinas</div><div class="dsr"><div><b>Desafio</b><p>Expansão do escopo após a OS 01.2026, com novas demandas.</p></div><div><b>Solução</b><p>Conhecimento do ambiente aproveitado para uma execução ágil e assertiva.</p></div><div><b>Resultado</b><p>Cliente recorrente — reflexo da confiança construída na primeira entrega.</p></div></div></div></article>
-      <article class="case"><div class="ph"><img src="assets/obras/decorado-ocean.jpg" alt="Apartamento Decorado Ocean com forro e iluminação finalizados" loading="lazy"></div><div class="body"><span class="tag">OS 017.2026</span><h3>Decorado Ocean</h3><div class="meta">Residencial / Alto Padrão · Acabamento Premium</div><div class="dsr"><div><b>Desafio</b><p>Acabamentos em apartamento decorado com padrão de excelência elevado.</p></div><div><b>Solução</b><p>Equipe selecionada para acabamentos finos, com supervisão técnica em cada detalhe.</p></div><div><b>Resultado</b><p>Qualidade visual e técnica compatível com o alto padrão do empreendimento.</p></div></div></div></article>
+    <div class="cases" id="carrossel" aria-roledescription="vitrine" aria-label="Cases de Sucesso" tabindex="-1">
+      <article class="case"><div class="ph"><img src="assets/obras/ocean-beach-club.jpg" alt="Ocean Beach Club Alphaville após a adequação" loading="lazy"><div class="cap"><span class="tag">OS 02.2025</span><h3>Ocean Beach Club Alphaville</h3></div></div><div class="body"><div class="meta">Residencial / Corporativo · Reforma e Adequação de Espaço</div><div class="dsr"><div><b>Desafio</b><p>Adequação ágil, sem interromper as atividades do local, em 20 dias corridos.</p></div><div><b>Solução</b><p>Planejamento por fases, cronograma semanal alinhado à operação e revezamento de turnos.</p></div><div><b>Resultado</b><p>Entrega no prazo, com qualidade técnica e mínimo impacto operacional.</p></div></div></div></article>
+      <article class="case"><div class="ph"><img src="assets/obras/academia-gavioes.jpg" alt="Academia Gaviões finalizada" loading="lazy"><div class="cap"><span class="tag">OS 01.2026</span><h3>Academia Gaviões</h3></div></div><div class="body"><div class="meta">Residencial / Fitness · Reforma e Construção de Espaço</div><div class="dsr"><div><b>Desafio</b><p>Adequação de ambiente com diversas equipes multidisciplinares.</p></div><div><b>Solução</b><p>Execução planejada com comunicação direta com os outros empreiteiros.</p></div><div><b>Resultado</b><p>Entrega no prazo, com qualidade técnica e mínimo impacto operacional.</p></div></div></div></article>
+      <article class="case"><div class="ph"><img src="assets/obras/nls-copacabana.jpg" alt="Obra NLS Copacabana em andamento" loading="lazy"><div class="cap"><span class="tag">OS 03.2026</span><h3>NLS Copacabana</h3></div></div><div class="body"><div class="meta">Corporativo / Incorporação · Execução de Grande Porte</div><div class="dsr"><div><b>Desafio</b><p>Alto volume, múltiplas frentes simultâneas e prazo rígido de entrega.</p></div><div><b>Solução</b><p>Gestão técnica direta, equipes segmentadas por área e controle semanal de avanço.</p></div><div><b>Resultado</b><p>Desenvolvimento dentro do cronograma, com qualidade e transparência.</p></div></div></div></article>
+      <article class="case"><div class="ph"><img src="assets/obras/galpao-itaquaquecetuba.jpg" alt="Galpão em Itaquaquecetuba concluído" loading="lazy"><div class="cap"><span class="tag">OS 04.2026</span><h3>Galpão Itaquaquecetuba</h3></div></div><div class="body"><div class="meta">Industrial · Obra de Galpão Corporativo</div><div class="dsr"><div><b>Desafio</b><p>Logística complexa e acesso restrito a materiais.</p></div><div><b>Solução</b><p>Cronograma adaptado à operação industrial e coordenação rigorosa de fornecedores.</p></div><div><b>Resultado</b><p>Obra concluída dentro do prazo e do orçamento estabelecidos.</p></div></div></div></article>
+      <article class="case"><div class="ph"><img src="assets/obras/advanced-security.jpg" alt="Recepção da Advanced Security após a reforma" loading="lazy"><div class="cap"><span class="tag">OS 012.2026</span><h3>Advanced Security</h3></div></div><div class="body"><div class="meta">Corporativo / Segurança · Fiscalização Técnica de Reforma</div><div class="dsr"><div><b>Desafio</b><p>Obra corporativa com exigência técnica elevada e requisitos do segmento.</p></div><div><b>Solução</b><p>Responsável técnico dedicado, vistorias programadas e registro fotográfico.</p></div><div><b>Resultado</b><p>Conformidade total com as especificações e entrega sem pendências.</p></div></div></div></article>
+      <article class="case"><div class="ph"><img src="assets/obras/dome-residencial.jpg" alt="Estrutura de drywall na obra DOME Residencial" loading="lazy"><div class="cap"><span class="tag">OS 014.2026</span><h3>DOME Residencial</h3></div></div><div class="body"><div class="meta">Residencial / Incorporação · Execução de Grande Porte</div><div class="dsr"><div><b>Desafio</b><p>Unidade residencial com alto padrão de acabamento e vistoria de qualidade.</p></div><div><b>Solução</b><p>Equipe especializada em acabamentos, com controle de qualidade em cada etapa.</p></div><div><b>Resultado</b><p>Entrega com acabamento premium e total satisfação do cliente.</p></div></div></div></article>
+      <article class="case"><div class="ph"><img src="assets/obras/academia-gavioes-abrigo.jpg" alt="Fachada da Academia Gaviões com o abrigo externo de máquinas" loading="lazy"><div class="cap"><span class="tag">OS 016.2026</span><h3>Academia Gaviões</h3></div></div><div class="body"><div class="meta">Residencial / Fitness · Abrigo Externo de Máquinas</div><div class="dsr"><div><b>Desafio</b><p>Expansão do escopo após a OS 01.2026, com novas demandas.</p></div><div><b>Solução</b><p>Conhecimento do ambiente aproveitado para uma execução ágil e assertiva.</p></div><div><b>Resultado</b><p>Cliente recorrente — reflexo da confiança construída na primeira entrega.</p></div></div></div></article>
+      <article class="case"><div class="ph"><img src="assets/obras/decorado-ocean.jpg" alt="Apartamento Decorado Ocean com forro e iluminação finalizados" loading="lazy"><div class="cap"><span class="tag">OS 017.2026</span><h3>Decorado Ocean</h3></div></div><div class="body"><div class="meta">Residencial / Alto Padrão · Acabamento Premium</div><div class="dsr"><div><b>Desafio</b><p>Acabamentos em apartamento decorado com padrão de excelência elevado.</p></div><div><b>Solução</b><p>Equipe selecionada para acabamentos finos, com supervisão técnica em cada detalhe.</p></div><div><b>Resultado</b><p>Qualidade visual e técnica compatível com o alto padrão do empreendimento.</p></div></div></div></article>
     </div>
-    <div class="car-ctrl no-js-hide">
+    <div class="vit-ctrl no-js-hide">
       <button class="arw prev" type="button" aria-label="Case anterior" aria-controls="carrossel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-      <div class="car-dots"></div>
-      <span class="car-count" aria-live="polite"></span>
+      <div class="vit-dots"></div>
       <button class="arw next" type="button" aria-label="Próximo case" aria-controls="carrossel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
+    <div class="vit-info no-js-hide" aria-live="polite"></div>
   </div>
 </section>
 
@@ -314,24 +337,46 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
 .rel{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;color:var(--mute)}
 .rel p{margin:0}
 .rel strong{color:var(--ink)}
-@media(max-width:760px){.rel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .rel{grid-template-columns:minmax(0,1fr)}
+  .tbl{border:0;overflow:visible}
+  .tbl table,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tbl tr{border-left:2px solid var(--gold);padding:14px 16px;margin-bottom:10px}
+  .tbl td{border:0;padding:2px 0;white-space:normal;overflow-wrap:anywhere}
+  .tbl td:first-child{color:var(--gold2);font-weight:700;font-size:15px;letter-spacing:.04em}
+  .tbl td:nth-child(2){color:#fff;font-weight:700;font-size:18px;margin-bottom:4px}
+  .tbl td:nth-child(n+3)::before{content:attr(data-label) ": ";color:#8f8f8f;font-size:13px;letter-spacing:.04em}
+  .tbl td:nth-child(n+3){color:var(--mute);font-size:15.5px}
+}
+/* Contadores */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:28px}
+.stat{background:var(--panel);border-top:6px solid var(--gold);padding:22px 20px;text-align:center}
+.stat b{display:block;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;font-size:17px;font-weight:700}
+@media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band alt" id="clientes">
   <div class="wrap">
     <h2 class="title">Clientes Atendidos <span>2026</span></h2>
+    <div class="stats">
+      <div class="stat rv"><b data-n="9">9</b><span>Ordens de Serviço</span></div>
+      <div class="stat rv"><b data-n="8">8</b><span>Clientes Atendidos</span></div>
+      <div class="stat rv"><b data-n="4">4</b><span>Segmentos de Atuação</span></div>
+    </div>
     <div class="tbl rv">
       <table>
         <thead><tr><th>OS</th><th>Cliente</th><th>Segmento</th><th>Descrição</th></tr></thead>
         <tbody>
-          <tr><td>OS 02.2025</td><td>Ocean Beach Club Alphaville</td><td>Residencial / Corporativo</td><td>Reforma e Adequação de Espaço</td></tr>
-          <tr><td>OS 01.2026</td><td>Academia Gaviões</td><td>Residencial / Fitness</td><td>Reforma e Construção de Espaço</td></tr>
-          <tr><td>OS 03.2026</td><td>NLS Copacabana</td><td>Corporativo / Incorporação</td><td>Execução de Grande Porte</td></tr>
-          <tr><td>OS 04.2026</td><td>Galpão Itaquaquecetuba</td><td>Industrial</td><td>Obra de Galpão Corporativo</td></tr>
-          <tr><td>OS 05.2026</td><td>Mais Viver</td><td>Condominial</td><td>Fiscalização de Obra Condominial</td></tr>
-          <tr><td>OS 012.2026</td><td>Advanced Security</td><td>Corporativo / Segurança</td><td>Fiscalização Técnica de Reforma</td></tr>
-          <tr><td>OS 014.2026</td><td>DOME Residencial</td><td>Residencial / Incorporação</td><td>Execução de Grande Porte</td></tr>
-          <tr><td>OS 016.2026</td><td>Academia Gaviões</td><td>Residencial / Fitness</td><td>Abrigo Externo de Máquinas</td></tr>
-          <tr><td>OS 017.2026</td><td>Decorado Ocean</td><td>Residencial / Alto Padrão</td><td>Apartamento Decorado — Acabamento Premium</td></tr>
+          <tr><td data-label="OS">OS 02.2025</td><td data-label="Cliente">Ocean Beach Club Alphaville</td><td data-label="Segmento">Residencial / Corporativo</td><td data-label="Descrição">Reforma e Adequação de Espaço</td></tr>
+          <tr><td data-label="OS">OS 01.2026</td><td data-label="Cliente">Academia Gaviões</td><td data-label="Segmento">Residencial / Fitness</td><td data-label="Descrição">Reforma e Construção de Espaço</td></tr>
+          <tr><td data-label="OS">OS 03.2026</td><td data-label="Cliente">NLS Copacabana</td><td data-label="Segmento">Corporativo / Incorporação</td><td data-label="Descrição">Execução de Grande Porte</td></tr>
+          <tr><td data-label="OS">OS 04.2026</td><td data-label="Cliente">Galpão Itaquaquecetuba</td><td data-label="Segmento">Industrial</td><td data-label="Descrição">Obra de Galpão Corporativo</td></tr>
+          <tr><td data-label="OS">OS 05.2026</td><td data-label="Cliente">Mais Viver</td><td data-label="Segmento">Condominial</td><td data-label="Descrição">Fiscalização de Obra Condominial</td></tr>
+          <tr><td data-label="OS">OS 012.2026</td><td data-label="Cliente">Advanced Security</td><td data-label="Segmento">Corporativo / Segurança</td><td data-label="Descrição">Fiscalização Técnica de Reforma</td></tr>
+          <tr><td data-label="OS">OS 014.2026</td><td data-label="Cliente">DOME Residencial</td><td data-label="Segmento">Residencial / Incorporação</td><td data-label="Descrição">Execução de Grande Porte</td></tr>
+          <tr><td data-label="OS">OS 016.2026</td><td data-label="Cliente">Academia Gaviões</td><td data-label="Segmento">Residencial / Fitness</td><td data-label="Descrição">Abrigo Externo de Máquinas</td></tr>
+          <tr><td data-label="OS">OS 017.2026</td><td data-label="Cliente">Decorado Ocean</td><td data-label="Segmento">Residencial / Alto Padrão</td><td data-label="Descrição">Apartamento Decorado — Acabamento Premium</td></tr>
         </tbody>
       </table>
     </div>
@@ -474,7 +519,7 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
       else a.removeAttribute('aria-current');
     });
     window.scrollTo(0,0);
-    hero.toggle(id==='inicio');car.toggle(id==='cases');
+    hero.toggle(id==='inicio');car.toggle(id==='cases');if(id==='clientes')counters.run();
   }
 
   // ---------- Slideshow do Início ----------
@@ -487,36 +532,39 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
     return{toggle:function(on){clearInterval(t);t=null;if(on&&!calm)t=setInterval(function(){go(i+1)},5000)}};
   })();
 
-  // ---------- Carrossel de Cases ----------
+  // ---------- Vitrine Central de Cases ----------
   var car=(function(){
     var box=document.getElementById('carrossel'),slides=[].slice.call(box.querySelectorAll('.case'));
-    var dotsBox=document.querySelector('.car-dots'),count=document.querySelector('.car-count'),i=0,t=null,active=false,hover=false;
-    var pad=function(n){return(n<10?'0':'')+n};
+    var dotsBox=document.querySelector('.vit-dots'),info=document.querySelector('.vit-info'),i=0,t=null,active=false,hover=false,N=slides.length;
     slides.forEach(function(s,k){
-      s.setAttribute('role','group');s.setAttribute('aria-roledescription','slide');s.setAttribute('aria-label',(k+1)+' de '+slides.length);
+      s.setAttribute('role','group');s.setAttribute('aria-roledescription','slide');s.setAttribute('aria-label',(k+1)+' de '+N+': '+s.querySelector('h3').textContent);
+      s.addEventListener('click',function(){if(k!==i){go(k);restart()}});
       var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ver case '+(k+1)+': '+s.querySelector('h3').textContent);
       b.addEventListener('click',function(){go(k);restart()});dotsBox.appendChild(b);
     });
     var dots=[].slice.call(dotsBox.children);
     function go(n){
-      i=(n+slides.length)%slides.length;
-      slides.forEach(function(s,k){var on=k===i;s.classList.toggle('on',on);s.setAttribute('aria-hidden',!on);s.inert=!on});
-      dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false')});
-      count.textContent=pad(i+1)+' / '+pad(slides.length);
+      i=(n+N)%N;
+      slides.forEach(function(s,k){
+        var d=(k-i+N)%N,st=d===0?'is-active':d===1?'is-next':d===N-1?'is-prev':'';
+        s.classList.remove('is-active','is-prev','is-next');if(st)s.classList.add(st);
+        // os ocultos ficam do lado para onde vão/vêm, para o deslizamento ser natural
+        s.style.setProperty('--pos',st?'':(d<N/2?2:-2));
+        s.setAttribute('aria-hidden',d!==0);s.inert=d!==0&&!st;
+      });
+      dots.forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});
+      var c=slides[i];
+      info.innerHTML=c.querySelector('.tag').outerHTML+'<div class="meta">'+c.querySelector('.meta').innerHTML+'</div>'+c.querySelector('.dsr').outerHTML;
     }
     function restart(){clearInterval(t);t=null;if(active&&!hover&&!calm)t=setInterval(function(){go(i+1)},7000)}
-    document.querySelector('.car-ctrl .prev').addEventListener('click',function(){go(i-1);restart()});
-    document.querySelector('.car-ctrl .next').addEventListener('click',function(){go(i+1);restart()});
-    var zone=box.parentNode;
-    zone.addEventListener('mouseenter',function(){hover=true;restart()});
-    zone.addEventListener('mouseleave',function(){hover=false;restart()});
-    zone.addEventListener('focusin',function(){hover=true;restart()});
-    zone.addEventListener('focusout',function(){hover=false;restart()});
+    document.querySelector('.vit-ctrl .prev').addEventListener('click',function(){go(i-1);restart()});
+    document.querySelector('.vit-ctrl .next').addEventListener('click',function(){go(i+1);restart()});
+    box.addEventListener('mouseenter',function(){hover=true;restart()});
+    box.addEventListener('mouseleave',function(){hover=false;restart()});
     document.addEventListener('keydown',function(e){
       if(!active||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
       if(e.key==='ArrowLeft'){go(i-1);restart()}else if(e.key==='ArrowRight'){go(i+1);restart()}
     });
-    // arrastar com o dedo
     var x0=null,y0=null;
     box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
     box.addEventListener('touchend',function(e){
@@ -524,7 +572,20 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
       if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){go(dx<0?i+1:i-1);restart()}
     },{passive:true});
     go(0);
-    return{toggle:function(on){active=on;restart()}};
+    return{toggle:function(on){active=on;restart()},goTo:function(n){go(n);restart()}};
+  })();
+
+  // ---------- Contadores da aba Clientes ----------
+  var counters=(function(){
+    var els=[].slice.call(document.querySelectorAll('.stat b[data-n]'));
+    return{run:function(){
+      els.forEach(function(el){
+        var n=+el.dataset.n;if(calm){el.textContent=n;return}
+        var t0=null;el.textContent='0';
+        function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
+        requestAnimationFrame(step);
+      });
+    }};
   })();
 
   window.addEventListener('hashchange',show);

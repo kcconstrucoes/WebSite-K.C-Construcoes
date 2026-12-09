@@ -43,13 +43,18 @@ Cada seção tem o seu bloco `<style>` logo acima. O JavaScript fica todo no `<s
 - **WhatsApp:** procure `5511941385794` (aparece nos botões e no formulário de orçamento).
 - **Formulário de orçamento:** na seção `id="orcamento"`. As opções de Tipo de Serviço ficam no `<select id="f-tipo">`; as sugestões de município, no `<datalist id="municipios">`.
 
-## Como adicionar um novo case no carrossel
+## Como adicionar um novo case na Vitrine
 
-1. Coloque a foto da obra em `assets/obras/` (de preferência na horizontal, com pelo menos 900 px de largura).
+A aba Cases mostra os cases na "Vitrine Central": o case ativo grande no meio, os vizinhos menores e esmaecidos nas laterais e, abaixo, o selo da OS, o segmento e Desafio/Solução/Resultado. Tudo é montado a partir dos blocos `<article class="case">` da seção `id="cases"`.
+
+1. Coloque a foto da obra em `assets/obras/` (na horizontal, com pelo menos 900 px de largura; a Vitrine usa o formato 16:10).
 2. Na seção `id="cases"`, copie um bloco inteiro `<article class="case">…</article>` e cole logo abaixo do último.
-3. No bloco novo, troque: o caminho e o `alt` da foto, o número da OS (`<span class="tag">`), o nome da obra (`<h3>`), a linha de segmento (`<div class="meta">`) e os textos de Desafio, Solução e Resultado.
-4. Pronto: a seta, os pontinhos e o contador (ex.: 09 / 09) se ajustam sozinhos.
-5. Se quiser, acrescente a mesma foto no slideshow do Início e a linha da OS na tabela de Clientes.
+3. No bloco novo, troque:
+   - a foto: `src` e `alt` do `<img>`;
+   - dentro de `<div class="cap">` (a legenda sobre a foto): o número da OS (`<span class="tag">`) e o nome da obra (`<h3>`);
+   - dentro de `<div class="body">`: a linha de segmento/descrição (`<div class="meta">`) e os textos de Desafio, Solução e Resultado.
+4. Pronto: os traços indicadores, as setas, os vizinhos laterais e o painel de baixo se ajustam sozinhos.
+5. Se quiser, acrescente a linha da OS na tabela de Clientes (com os `data-label` de cada célula, usados nos cartões do celular) e atualize os contadores no topo da aba Clientes (`data-n="..."` e o número visível).
 
 ## Publicação
 
