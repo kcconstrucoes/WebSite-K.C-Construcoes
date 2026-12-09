@@ -189,9 +189,13 @@ html:not(.js) .no-js-hide{display:none!important}
 
 <style>
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.card{background:var(--panel);border-top:6px solid var(--gold);padding:22px 24px 28px}
+.card{background:var(--panel);border-top:6px solid var(--gold);padding:22px 24px 26px;display:flex;flex-direction:column}
 .card h3{font-size:20px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px;min-height:2.4em;display:flex;align-items:end}
 .card p{margin:0;color:var(--mute);font-size:16px}
+.met{margin-top:auto;padding-top:18px}
+.met .v{display:block;color:var(--gold2);font-size:clamp(28px,2.6vw,34px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.met .v i{font-style:normal;font-size:.6em;margin-left:4px}
+.met small{display:block;color:#8f8f8f;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-top:4px}
 .areas4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:40px}
 .areas4 div{border:1px solid var(--line);padding:20px 22px}
 .areas4 h3{font-size:18px;color:var(--gold2);margin-bottom:8px}
@@ -264,8 +268,9 @@ html:not(.js) .no-js-hide{display:none!important}
 .case .body .meta{margin-top:0}
 
 /* Vitrine Central (com JavaScript) */
-.js .cases{display:block;position:relative;container-type:inline-size;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden;
-  --w:60cqw;--off:calc(var(--w)*.89 + 2.5cqw);height:calc(var(--w)*.625 + 14px + 36px);padding-top:18px}
+#cases .wrap{container-type:inline-size}
+.js .cases{display:block;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden;
+  --w:60cqw;--off:calc(var(--w)*.89 + 2.5cqw);height:calc((var(--w) - 14px)*.625 + 14px + 24px);padding-top:18px}
 .js .case{position:absolute;top:18px;left:50%;width:var(--w);background:transparent;padding:6px;border:1px solid transparent;
   transform:translateX(-50%) translateX(calc(var(--off)*var(--pos,3))) scale(.78);opacity:0;visibility:hidden;filter:grayscale(.7) brightness(.75);
   transition:transform .9s cubic-bezier(.22,.8,.2,1),opacity .9s cubic-bezier(.22,.8,.2,1),filter .9s ease,border-color .9s ease,box-shadow .9s ease,visibility 0s linear .9s}
@@ -281,7 +286,7 @@ html:not(.js) .no-js-hide{display:none!important}
 .js .case:not(.is-active) .cap{opacity:0;transition:opacity .5s}
 .js .case.is-active .cap{opacity:1;transition:opacity .6s .35s}
 .js .cap h3{font-size:clamp(18px,2.2cqw,26px)}
-.vit-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
+.vit-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}
 .vit-ctrl button.arw{width:46px;height:46px;flex:none;border:1px solid #5a4a26;background:transparent;color:var(--gold);border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:border-color .3s,background .3s}
 .vit-ctrl button.arw:hover{border-color:var(--gold);background:rgba(201,165,74,.08)}
 .vit-ctrl button.arw svg{width:20px;height:20px}
@@ -355,31 +360,60 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
 .stat{background:var(--panel);border-top:6px solid var(--gold);padding:22px 20px;text-align:center}
 .stat b{display:block;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--gold2);font-variant-numeric:tabular-nums}
 .stat span{display:block;margin-top:8px;font-size:17px;font-weight:700}
+.stat small{display:block;margin-top:6px;color:#8f8f8f;font-size:13.5px;line-height:1.45}
+/* Clientes por Ano | Logotipos */
+.cl-tabs{display:flex;gap:8px;margin:6px 0 18px;flex-wrap:wrap}
+.cl-tabs button,.anos button{font:inherit;cursor:pointer;border-radius:3px;transition:background .3s,color .3s,border-color .3s}
+.cl-tabs button{min-height:46px;padding:0 20px;background:transparent;color:var(--ink);border:1px solid var(--gold);font-weight:700;font-size:16px}
+.cl-tabs button[aria-selected="true"]{background:var(--gold);color:#111}
+.cl-tabs button:focus-visible,.anos button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.pages{overflow:hidden;transition:height .7s cubic-bezier(.22,.8,.2,1);touch-action:pan-y}
+.track{display:flex;align-items:flex-start;transition:transform .7s cubic-bezier(.22,.8,.2,1)}
+.pages[data-p="1"] .track{transform:translateX(-100%)}
+.pane{flex:0 0 100%;min-width:0}
+.anos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.anos button{min-height:38px;padding:0 16px;background:var(--panel);color:var(--mute);border:1px solid var(--line);font-size:15px}
+.anos button[aria-pressed="true"]{color:var(--gold2);border-color:var(--gold)}
+.logos-t{font-size:clamp(22px,2.4vw,28px);margin:2px 0 18px}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lc{background:var(--panel);border-top:3px solid var(--gold);min-height:130px;display:grid;place-items:center;padding:20px;text-align:center}
+.lc img{max-width:100%;max-height:70px;object-fit:contain;filter:grayscale(1) brightness(1.6) contrast(.9);opacity:.85;transition:filter .4s,opacity .4s}
+.lc:hover img{filter:none;opacity:1}
+.lc span{font-weight:700;font-size:17px;color:#d8d8d8;letter-spacing:.02em;transition:color .4s;overflow-wrap:anywhere}
+.lc:hover span{color:var(--gold2)}
+.logos.go .lc{animation:popIn .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k)*120ms)}
+@keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@media(max-width:760px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}.lc{min-height:104px;padding:14px}.lc span{font-size:15px}}
 @media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band alt" id="clientes">
   <div class="wrap">
-    <h2 class="title">Clientes Atendidos <span>2026</span></h2>
+    <h2 class="title">Clientes Atendidos <span id="cl-ano">2026</span></h2>
     <div class="stats">
-      <div class="stat rv"><b data-n="9">9</b><span>Ordens de Serviço</span></div>
-      <div class="stat rv"><b data-n="8">8</b><span>Clientes Atendidos</span></div>
-      <div class="stat rv"><b data-n="4">4</b><span>Segmentos de Atuação</span></div>
+      <div class="stat rv"><b data-n="0" data-total="propostas">0</b><span>Propostas Emitidas</span><small data-anos="propostas"></small></div>
+      <div class="stat rv"><b data-n="0" data-total="ordens">0</b><span>Ordens de Serviço Emitidas</span><small data-anos="ordens"></small></div>
+      <div class="stat rv"><b data-n="4">4</b><span>Segmentos de Atuação</span><small>Residencial · Corporativo · Comercial · Industrial</small></div>
     </div>
-    <div class="tbl rv">
-      <table>
-        <thead><tr><th>OS</th><th>Cliente</th><th>Segmento</th><th>Descrição</th></tr></thead>
-        <tbody>
-          <tr><td data-label="OS">OS 02.2025</td><td data-label="Cliente">Ocean Beach Club Alphaville</td><td data-label="Segmento">Residencial / Corporativo</td><td data-label="Descrição">Reforma e Adequação de Espaço</td></tr>
-          <tr><td data-label="OS">OS 01.2026</td><td data-label="Cliente">Academia Gaviões</td><td data-label="Segmento">Residencial / Fitness</td><td data-label="Descrição">Reforma e Construção de Espaço</td></tr>
-          <tr><td data-label="OS">OS 03.2026</td><td data-label="Cliente">NLS Copacabana</td><td data-label="Segmento">Corporativo / Incorporação</td><td data-label="Descrição">Execução de Grande Porte</td></tr>
-          <tr><td data-label="OS">OS 04.2026</td><td data-label="Cliente">Galpão Itaquaquecetuba</td><td data-label="Segmento">Industrial</td><td data-label="Descrição">Obra de Galpão Corporativo</td></tr>
-          <tr><td data-label="OS">OS 05.2026</td><td data-label="Cliente">Mais Viver</td><td data-label="Segmento">Condominial</td><td data-label="Descrição">Fiscalização de Obra Condominial</td></tr>
-          <tr><td data-label="OS">OS 012.2026</td><td data-label="Cliente">Advanced Security</td><td data-label="Segmento">Corporativo / Segurança</td><td data-label="Descrição">Fiscalização Técnica de Reforma</td></tr>
-          <tr><td data-label="OS">OS 014.2026</td><td data-label="Cliente">DOME Residencial</td><td data-label="Segmento">Residencial / Incorporação</td><td data-label="Descrição">Execução de Grande Porte</td></tr>
-          <tr><td data-label="OS">OS 016.2026</td><td data-label="Cliente">Academia Gaviões</td><td data-label="Segmento">Residencial / Fitness</td><td data-label="Descrição">Abrigo Externo de Máquinas</td></tr>
-          <tr><td data-label="OS">OS 017.2026</td><td data-label="Cliente">Decorado Ocean</td><td data-label="Segmento">Residencial / Alto Padrão</td><td data-label="Descrição">Apartamento Decorado — Acabamento Premium</td></tr>
-        </tbody>
-      </table>
+    <div class="cl-tabs rv" role="tablist" aria-label="Clientes">
+      <button type="button" role="tab" id="tab-tabela" aria-controls="pane-tabela" aria-selected="true">Clientes por Ano</button>
+      <button type="button" role="tab" id="tab-logos" aria-controls="pane-logos" aria-selected="false" tabindex="-1">Logotipos</button>
+    </div>
+    <div class="pages rv" id="cl-pages" data-p="0">
+      <div class="track">
+        <div class="pane" id="pane-tabela" role="tabpanel" aria-labelledby="tab-tabela">
+          <div class="anos" role="group" aria-label="Ano"></div>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>OS</th><th>Cliente</th><th>Segmento</th><th>Descrição</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pane" id="pane-logos" role="tabpanel" aria-labelledby="tab-logos">
+          <h3 class="logos-t">Empresas que Confiam na K.C</h3>
+          <div class="logos"></div>
+        </div>
+      </div>
     </div>
     <p class="foot-note">Ordens de Serviço · Clientes Recorrentes · Múltiplos Segmentos</p>
     <div class="rel rv">
@@ -469,7 +503,8 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
 
 <style>
 .foot{border-top:1px solid #2c2c2c;padding:22px max(5vw,18px);color:#9a9a9a;font-size:14px}
-.foot .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.foot .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.foot .f-id{margin-right:auto}
 .foot img{width:38px;height:38px}
 @media(max-width:759px){
   .foot .wrap{flex-direction:column;align-items:flex-start;gap:6px}
@@ -487,6 +522,60 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
   </div>
 </footer>
 
+<script>
+/* =====================================================================
+   DADOS DO SITE — edite aqui
+   ===================================================================== */
+
+// Propostas e Ordens de Serviço por ano. O total é a soma automática.
+var PROPOSTAS_POR_ANO = { 2023: 1, 2024: 11, 2025: 4, 2026: 33 };
+var ORDENS_POR_ANO    = { 2023: 1, 2024: 5,  2025: 2, 2026: 24 };
+
+// Metragem executada por serviço (o nome tem de ser igual ao título do cartão).
+// Deixe valor: null para não mostrar o contador.
+var CASAS_DECIMAIS = 0; // 0 = 9.068 m² · 2 = 9.068,22 m²
+var METRAGEM = [
+  { servico: 'Forro de Drywall',                valor: 9068.22,  unidade: 'm²' },
+  { servico: 'Divisórias de Drywall',           valor: 3073.26,  unidade: 'm²' },
+  { servico: 'Isolamento Acústico',             valor: 99.1,     unidade: 'm²' },
+  { servico: 'Sancas',                          valor: 468.31,   unidade: 'm' },
+  { servico: 'Gesso Liso',                      valor: 16937.61, unidade: 'm²' },
+  { servico: 'Chapisco e Reboco',               valor: 7359.51,  unidade: 'm²' },
+  { servico: 'Assentamento de Piso e Azulejos', valor: 3104.26,  unidade: 'm²' },
+  { servico: 'Fiscalização Condominial',        valor: 3,        unidade: 'obras', legenda: 'Fiscalizadas' }
+];
+
+// Clientes atendidos por ano: [OS, Cliente, Segmento, Descrição].
+// Para um ano novo, copie o bloco de 2026, troque o ano e as linhas. O botão do ano aparece sozinho.
+var CLIENTES_POR_ANO = {
+  2026: [
+    ['OS 02.2025',  'Ocean Beach Club Alphaville', 'Residencial / Corporativo',  'Reforma e Adequação de Espaço'],
+    ['OS 01.2026',  'Academia Gaviões',            'Residencial / Fitness',      'Reforma e Construção de Espaço'],
+    ['OS 03.2026',  'NLS Copacabana',              'Corporativo / Incorporação', 'Execução de Grande Porte'],
+    ['OS 04.2026',  'Galpão Itaquaquecetuba',      'Industrial',                 'Obra de Galpão Corporativo'],
+    ['OS 05.2026',  'Mais Viver',                  'Condominial',                'Fiscalização de Obra Condominial'],
+    ['OS 012.2026', 'Advanced Security',           'Corporativo / Segurança',    'Fiscalização Técnica de Reforma'],
+    ['OS 014.2026', 'DOME Residencial',            'Residencial / Incorporação', 'Execução de Grande Porte'],
+    ['OS 016.2026', 'Academia Gaviões',            'Residencial / Fitness',      'Abrigo Externo de Máquinas'],
+    ['OS 017.2026', 'Decorado Ocean',              'Residencial / Alto Padrão',  'Apartamento Decorado — Acabamento Premium']
+  ]
+};
+
+// Logotipos do painel "Empresas que Confiam na K.C".
+// Coloque o arquivo em assets/clientes/ e escreva o nome dele em arquivo (ex.: 'mais-viver.png').
+// Enquanto arquivo estiver vazio (ou o arquivo não existir), o cartão mostra o nome do cliente.
+var LOGOTIPOS = [
+  { nome: 'Ocean Beach Club Alphaville', arquivo: '' },
+  { nome: 'Academia Gaviões',            arquivo: '' },
+  { nome: 'NLS Copacabana',              arquivo: '' },
+  { nome: 'Galpão Itaquaquecetuba',      arquivo: '' },
+  { nome: 'Mais Viver',                  arquivo: '' },
+  { nome: 'Advanced Security',           arquivo: '' },
+  { nome: 'DOME Residencial',            arquivo: '' },
+  { nome: 'Decorado Ocean',              arquivo: '' }
+];
+/* ===================================================================== */
+</script>
 <script>
 (function(){
   var ano=document.getElementById('ano');if(ano)ano.textContent=new Date().getFullYear();
@@ -527,7 +616,7 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
       else a.removeAttribute('aria-current');
     });
     window.scrollTo(0,0);
-    hero.toggle(id==='inicio');car.toggle(id==='cases');if(id==='clientes')counters.run();
+    hero.toggle(id==='inicio');car.toggle(id==='cases');if(id==='clientes'){counters.run();window.__clReset()}if(id==='servicos')metragem.run();
   }
 
   // ---------- Início: vitrine discreta (escritório + obras dos Cases) ----------
@@ -635,17 +724,87 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
     return{toggle:function(on){active=on;restart()},goTo:function(n){go(n);restart()}};
   })();
 
+  // ---------- Contagem de 0 até o valor ----------
+  function fmt(n,d){return n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})}
+  function countUp(el,n,ms,d){
+    d=d||0;if(calm){el.textContent=fmt(n,d);return}
+    var t0=null;el.textContent=fmt(0,d);
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/ms,1),v=n*(1-Math.pow(1-p,3));el.textContent=fmt(p<1?(d?v:Math.floor(v)):n,d);if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  }
+  function soma(o){var t=0;for(var k in o)t+=+o[k]||0;return t}
+  function porAno(o){return Object.keys(o).sort().map(function(a){return a+': '+o[a]}).join(' · ')}
+
   // ---------- Contadores da aba Clientes ----------
   var counters=(function(){
+    var fontes={propostas:PROPOSTAS_POR_ANO,ordens:ORDENS_POR_ANO};
+    [].slice.call(document.querySelectorAll('.stat [data-total]')).forEach(function(b){var n=soma(fontes[b.dataset.total]);b.dataset.n=n;b.textContent=fmt(n,0)});
+    [].slice.call(document.querySelectorAll('.stat [data-anos]')).forEach(function(s){s.textContent=porAno(fontes[s.dataset.anos])});
     var els=[].slice.call(document.querySelectorAll('.stat b[data-n]'));
-    return{run:function(){
-      els.forEach(function(el){
-        var n=+el.dataset.n;if(calm){el.textContent=n;return}
-        var t0=null;el.textContent='0';
-        function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
-        requestAnimationFrame(step);
-      });
-    }};
+    return{run:function(){els.forEach(function(el){countUp(el,+el.dataset.n,1400)})}};
+  })();
+
+  // ---------- Metragem executada nos cartões de Serviços ----------
+  var metragem=(function(){
+    var items=[];
+    [].slice.call(document.querySelectorAll('#servicos .card')).forEach(function(card){
+      var nome=card.querySelector('h3').textContent.trim(),m=null;
+      METRAGEM.forEach(function(x){if(x.servico===nome)m=x});
+      if(!m||m.valor==null||m.valor==='')return;
+      var d=m.unidade==='obras'?0:CASAS_DECIMAIS,box=document.createElement('div');box.className='met';
+      box.innerHTML='<span class="v"><b>'+fmt(m.valor,d)+'</b><i>'+m.unidade+'</i></span><small>'+(m.legenda||'Executados')+'</small>';
+      card.appendChild(box);items.push({el:box.querySelector('b'),v:+m.valor,d:d});
+    });
+    return{run:function(){items.forEach(function(it){countUp(it.el,it.v,1200,it.d)})}};
+  })();
+
+  // ---------- Clientes por Ano ----------
+  (function(){
+    var anos=Object.keys(CLIENTES_POR_ANO).filter(function(a){return CLIENTES_POR_ANO[a]&&CLIENTES_POR_ANO[a].length}).sort().reverse();
+    var box=document.querySelector('#pane-tabela .anos'),tbody=document.querySelector('#pane-tabela tbody'),titulo=document.getElementById('cl-ano');
+    var lab=['OS','Cliente','Segmento','Descrição'];
+    function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function mostra(a){
+      tbody.innerHTML=CLIENTES_POR_ANO[a].map(function(r){return'<tr>'+r.map(function(c,k){return'<td data-label="'+lab[k]+'">'+esc(c)+'</td>'}).join('')+'</tr>'}).join('');
+      [].slice.call(box.children).forEach(function(b){b.setAttribute('aria-pressed',b.textContent===a?'true':'false')});
+      titulo.textContent=a;if(window.__clAjusta)window.__clAjusta();
+    }
+    anos.forEach(function(a){var b=document.createElement('button');b.type='button';b.textContent=a;b.addEventListener('click',function(){mostra(a)});box.appendChild(b)});
+    if(anos.length)mostra(anos[0]);
+  })();
+
+  // ---------- Painéis: Clientes por Ano | Logotipos ----------
+  (function(){
+    var pages=document.getElementById('cl-pages'),panes=[document.getElementById('pane-tabela'),document.getElementById('pane-logos')];
+    var tabs=[document.getElementById('tab-tabela'),document.getElementById('tab-logos')],grid=document.querySelector('.logos'),atual=0;
+    LOGOTIPOS.forEach(function(l,k){
+      var c=document.createElement('div');c.className='lc';c.style.setProperty('--k',k);c.title=l.nome;
+      function texto(){c.innerHTML='<span>'+l.nome.replace(/[&<]/g,function(x){return x==='&'?'&amp;':'&lt;'})+'</span>'}
+      if(l.arquivo){var im=new Image();im.alt=l.nome;im.loading='lazy';im.onerror=texto;im.src='assets/clientes/'+l.arquivo;c.appendChild(im)}else texto();
+      grid.appendChild(c);
+    });
+    function ajusta(){if(!pages.offsetParent)return;pages.style.height=panes[atual].offsetHeight+'px'}
+    window.__clAjusta=ajusta;
+    function vai(n,foco){
+      if(n===atual){ajusta();return}atual=n;pages.dataset.p=n;
+      tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===n);t.tabIndex=k===n?0:-1});
+      panes.forEach(function(p,k){p.inert=k!==n;p.setAttribute('aria-hidden',k!==n)});
+      if(n===1){grid.classList.remove('go');void grid.offsetWidth;grid.classList.add('go')}
+      ajusta();if(foco)tabs[n].focus();
+    }
+    tabs.forEach(function(t,k){t.addEventListener('click',function(){vai(k)})});
+    tabs[0].parentNode.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();vai(atual?0:1,true)}});
+    // arrastar para o lado (dedo ou mouse)
+    var x0=null,y0=0;
+    pages.addEventListener('pointerdown',function(e){if(e.button||e.target.closest('button'))return;x0=e.clientX;y0=e.clientY});
+    window.addEventListener('pointerup',function(e){
+      if(x0===null)return;var dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
+      if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)vai(dx<0?1:0);
+    });
+    panes[1].inert=true;panes[1].setAttribute('aria-hidden','true');
+    if(window.ResizeObserver)new ResizeObserver(ajusta).observe(panes[0]),new ResizeObserver(ajusta).observe(panes[1]);
+    window.addEventListener('resize',ajusta);
+    window.__clReset=function(){if(atual===1){grid.classList.remove('go');void grid.offsetWidth;grid.classList.add('go')}ajusta()};
   })();
 
   window.addEventListener('hashchange',show);
