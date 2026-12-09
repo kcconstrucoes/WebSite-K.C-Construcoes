@@ -18,7 +18,7 @@
    LAYOUT: faixas de largura total, títulos com fio fino, cartões com barra dourada no topo, rodapé de documento. */
 :root{color-scheme:dark;--bg:#0d0d0d;--panel:#1f1f1f;--panel2:#262626;--line:#3a3a3a;--gold:#c9a54a;--gold2:#dcbb67;--ink:#f3f3f3;--mute:#b8b8b8}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Carlito,Calibri,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;font-weight:700}
 .wrap{max-width:1240px;margin:0 auto}
@@ -31,10 +31,18 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;font-weight:700}
 .btn:hover{background:var(--gold2)}
 .btn.line{background:transparent;color:var(--ink);border:1px solid var(--gold)}
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Páginas: com JavaScript, só a seção escolhida no menu aparece */
+.js main>section{display:none}
+.js main>section.on{display:block;animation:pageIn .4s ease both}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+/* Fade-up discreto dos cartões e blocos ao abrir a seção */
+.js main>section.on .rv{animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms + 80ms)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 
 <style>
 .top{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.96);border-bottom:1px solid #2c2c2c}
@@ -43,21 +51,41 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset
 .brand img{width:46px;height:46px}
 .brand b{display:block;font-size:19px;letter-spacing:.06em}
 .brand small{display:block;color:var(--gold);font-size:11px;letter-spacing:.28em;text-transform:uppercase}
-.nav{display:flex;gap:24px}
-.nav a{color:var(--mute);text-decoration:none;padding:10px 0;font-size:16px}
+.nav{display:flex;gap:22px}
+.nav a{color:var(--mute);text-decoration:none;padding:10px 0;font-size:16px;border-bottom:2px solid transparent}
 .nav a:hover{color:var(--gold2)}
-@media(max-width:940px){.nav{order:3;width:100%;overflow-x:auto;gap:20px;border-top:1px solid #2c2c2c;padding-top:4px}.nav a{flex:none}}
-@media(max-width:520px){.top .btn{display:none}.top .wrap{gap:10px}}
+.nav a[aria-current="page"]{color:var(--gold);border-bottom-color:var(--gold)}
+.nav .nav-cta{display:none}
+.top .btn[aria-current="page"]{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--gold)}
+.kebab{display:none;width:48px;height:48px;border:1px solid var(--line);background:transparent;color:var(--gold);border-radius:3px;cursor:pointer;place-items:center;padding:0}
+.kebab svg{width:24px;height:24px}
+.kebab:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+@media(max-width:1180px) and (min-width:900px){.nav{order:3;width:100%;justify-content:space-between;border-top:1px solid #2c2c2c;padding-top:4px}}
+@media(max-width:899px){
+  .js .kebab{display:grid}
+  .js .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0b0b0b;border-bottom:1px solid var(--gold);padding:8px max(5vw,18px) 18px;max-height:calc(100vh - 72px);overflow-y:auto;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+  .js .nav.open{display:flex;animation:pageIn .25s ease both}
+  .js .nav a{font-size:19px;padding:16px 4px;border-bottom:1px solid #222;min-height:56px;display:flex;align-items:center}
+  .js .nav a[aria-current="page"]{border-bottom-color:#222;box-shadow:inset 3px 0 0 var(--gold);padding-left:14px}
+  .js .nav .nav-cta{display:flex;justify-content:center;margin-top:14px;background:var(--gold);color:#111;font-weight:700;border:0;border-radius:3px}
+  .js .nav .nav-cta[aria-current="page"]{color:#111;box-shadow:none;padding-left:4px}
+  .nav{order:3;width:100%;overflow-x:auto;gap:20px;border-top:1px solid #2c2c2c;padding-top:4px}
+  .nav a{flex:none}
+}
+@media(max-width:560px){.top .btn{display:none}.top .wrap{gap:10px}.brand b{font-size:17px}}
 </style>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#inicio"><img src="assets/kc-simbolo.png" alt=""><span><b>K.C CONSTRUÇÕES</b><small>Reformas e Adequações</small></span></a>
-    <nav class="nav" aria-label="Seções">
-      <a href="#quem-somos">Quem Somos</a><a href="#servicos">Serviços</a><a href="#diferenciais">Diferenciais</a><a href="#cases">Cases</a><a href="#clientes">Clientes</a><a href="#contato">Contato</a>
+    <nav class="nav" id="menu" aria-label="Seções">
+      <a href="#inicio">Início</a><a href="#quem-somos">Quem Somos</a><a href="#servicos">Serviços</a><a href="#diferenciais">Diferenciais</a><a href="#cases">Cases</a><a href="#clientes">Clientes</a><a href="#contato">Contato</a><a class="nav-cta" href="#orcamento">Solicitar Orçamento</a>
     </nav>
-    <a class="btn" href="#contato">Solicitar orçamento</a>
+    <a class="btn" href="#orcamento">Solicitar Orçamento</a>
+    <button class="kebab" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
   </div>
 </header>
+
+<main>
 
 <style>
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
@@ -70,7 +98,15 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset
 .seg li{border:1px solid var(--line);padding:6px 14px;font-size:15px;color:var(--mute)}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero figure{margin:0;border:1px solid #3d3423;padding:10px;background:#141414}
-.hero figure img{display:block;width:100%;height:auto;aspect-ratio:1149/1300;object-fit:cover}
+.show .frame{position:relative;aspect-ratio:1/1;overflow:hidden;background:#0d0d0d}
+.show .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;transform:scale(1.02)}
+.show .frame img:first-child{object-position:50% 30%}
+.show .frame img.on{opacity:1;animation:kenburns 8s ease-out both}
+.show .dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.show .dots span{width:22px;height:2px;background:#3a3a3a;transition:background .6s}
+.show .dots span.on{background:var(--gold)}
+html:not(.js) .no-js-hide{display:none!important}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.08)}}
 @media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero figure{max-width:520px}}
 @media(max-width:520px){.hero .logo{width:170px;margin-bottom:24px}}
 </style>
@@ -86,10 +122,23 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset
       <ul class="seg" aria-label="Segmentos atendidos"><li>Residenciais</li><li>Corporativos</li><li>Comerciais</li><li>Industriais</li></ul>
       <div class="cta">
         <a class="btn" href="https://wa.me/5511941385794?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20K.C%20Constru%C3%A7%C3%B5es%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar com o Comercial</a>
-        <a class="btn line" href="#cases">Ver obras realizadas</a>
+        <a class="btn line" href="#cases">Ver Obras Realizadas</a>
       </div>
     </div>
-    <figure><img src="assets/hero-kc.jpg" alt="Escritório da K.C Construções com logotipo na parede, projeto e maquete sobre a mesa"></figure>
+    <figure class="show" aria-label="Fotos da K.C e das obras realizadas">
+      <div class="frame">
+        <img class="on" src="assets/hero-kc.jpg" alt="Escritório da K.C Construções com logotipo na parede, projeto e maquete sobre a mesa">
+        <img src="assets/obras/ocean-beach-club.jpg" alt="" loading="lazy">
+        <img src="assets/obras/academia-gavioes.jpg" alt="" loading="lazy">
+        <img src="assets/obras/nls-copacabana.jpg" alt="" loading="lazy">
+        <img src="assets/obras/galpao-itaquaquecetuba.jpg" alt="" loading="lazy">
+        <img src="assets/obras/advanced-security.jpg" alt="" loading="lazy">
+        <img src="assets/obras/dome-residencial.jpg" alt="" loading="lazy">
+        <img src="assets/obras/academia-gavioes-abrigo.jpg" alt="" loading="lazy">
+        <img src="assets/obras/decorado-ocean.jpg" alt="" loading="lazy">
+      </div>
+      <div class="dots no-js-hide" aria-hidden="true"></div>
+    </figure>
   </div>
 </section>
 
@@ -110,7 +159,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset
 <section class="band alt" id="quem-somos">
   <div class="wrap">
     <h2 class="title">Quem Somos</h2>
-    <div class="qs">
+    <div class="qs rv">
       <div>
         <p>A K.C Construções, Reformas e Adequações é uma empresa especializada em soluções técnicas de construção civil, atuando em projetos residenciais, corporativos, comerciais e industriais em todo o estado de São Paulo.</p>
         <p>Fundada com o propósito de transformar eficiência, seriedade e transparência em padrão de mercado, a empresa se consolidou pela entrega técnica precisa e pelo comprometimento com prazos e qualidade.</p>
@@ -120,14 +169,14 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset
       <img src="assets/quem-somos.jpg" alt="Mesa de trabalho da K.C Construções com plantas, capacete e caneca com o logotipo" loading="lazy">
     </div>
     <div class="pil">
-      <div><h3>Gestão Técnica Direta</h3><p>Responsável técnico presente em todas as etapas.</p></div>
-      <div><h3>Processos Eficientes</h3><p>Metodologia própria com eliminação de retrabalhos.</p></div>
-      <div><h3>Comprometimento Real</h3><p>Prazos e metas cumpridos com responsabilidade total.</p></div>
+      <div class="rv"><h3>Gestão Técnica Direta</h3><p>Responsável técnico presente em todas as etapas.</p></div>
+      <div class="rv"><h3>Processos Eficientes</h3><p>Metodologia própria com eliminação de retrabalhos.</p></div>
+      <div class="rv"><h3>Comprometimento Real</h3><p>Prazos e metas cumpridos com responsabilidade total.</p></div>
     </div>
     <div class="mv">
-      <div><h3>Missão</h3><p>Entregar soluções eficientes que superem expectativas, com metodologias comprovadas, execução técnica especializada e transparência da proposta à entrega.</p></div>
-      <div><h3>Visão</h3><p>Ser referência em obras de acabamento pela confiabilidade, transparência e comprometimento com a entrega.</p></div>
-      <div><h3>Valores</h3><p>Transparência · Comprometimento · Excelência · Pontualidade e Responsabilidade · Simplicidade e Eficiência.</p></div>
+      <div class="rv"><h3>Missão</h3><p>Entregar soluções eficientes que superem expectativas, com metodologias comprovadas, execução técnica especializada e transparência da proposta à entrega.</p></div>
+      <div class="rv"><h3>Visão</h3><p>Ser referência em obras de acabamento pela confiabilidade, transparência e comprometimento com a entrega.</p></div>
+      <div class="rv"><h3>Valores</h3><p>Transparência · Comprometimento · Excelência · Pontualidade e Responsabilidade · Simplicidade e Eficiência.</p></div>
     </div>
   </div>
 </section>
@@ -148,20 +197,20 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset
   <div class="wrap">
     <h2 class="title">Portfólio de Serviços</h2>
     <div class="cards">
-      <article class="card"><h3>Forro de Drywall</h3><p>Execução de forros em drywall com acabamento preciso em qualquer tipo de ambiente.</p></article>
-      <article class="card"><h3>Divisórias de Drywall</h3><p>Divisórias simples e duplas com opções acústicas e estruturais, para ambientes residenciais, corporativos e industriais.</p></article>
-      <article class="card"><h3>Isolamento Acústico</h3><p>Tratamento acústico integrado ao sistema drywall com materiais de alta performance e instalação especializada.</p></article>
-      <article class="card"><h3>Sancas</h3><p>Execução de sancas abertas e fechadas em gesso e drywall, com precisão geométrica e integração com iluminação.</p></article>
-      <article class="card"><h3>Gesso Liso</h3><p>Aplicação de gesso liso em paredes e tetos com acabamento de alto nível, pronto para pintura final.</p></article>
-      <article class="card"><h3>Chapisco e Reboco</h3><p>Preparação e revestimento de base em alvenaria com chapisco e reboco técnico conforme normas ABNT.</p></article>
-      <article class="card"><h3>Assentamento de Piso e Azulejos</h3><p>Assentamento com nivelamento milimétrico, rejunte e acabamento perfeito em pisos e revestimentos cerâmicos.</p></article>
-      <article class="card"><h3>Fiscalização Condominial</h3><p>Gestão e fiscalização técnica de obras em condomínios e empreendimentos, garantindo qualidade e conformidade.</p></article>
+      <article class="card rv"><h3>Forro de Drywall</h3><p>Execução de forros em drywall com acabamento preciso em qualquer tipo de ambiente.</p></article>
+      <article class="card rv"><h3>Divisórias de Drywall</h3><p>Divisórias simples e duplas com opções acústicas e estruturais, para ambientes residenciais, corporativos e industriais.</p></article>
+      <article class="card rv"><h3>Isolamento Acústico</h3><p>Tratamento acústico integrado ao sistema drywall com materiais de alta performance e instalação especializada.</p></article>
+      <article class="card rv"><h3>Sancas</h3><p>Execução de sancas abertas e fechadas em gesso e drywall, com precisão geométrica e integração com iluminação.</p></article>
+      <article class="card rv"><h3>Gesso Liso</h3><p>Aplicação de gesso liso em paredes e tetos com acabamento de alto nível, pronto para pintura final.</p></article>
+      <article class="card rv"><h3>Chapisco e Reboco</h3><p>Preparação e revestimento de base em alvenaria com chapisco e reboco técnico conforme normas ABNT.</p></article>
+      <article class="card rv"><h3>Assentamento de Piso e Azulejos</h3><p>Assentamento com nivelamento milimétrico, rejunte e acabamento perfeito em pisos e revestimentos cerâmicos.</p></article>
+      <article class="card rv"><h3>Fiscalização Condominial</h3><p>Gestão e fiscalização técnica de obras em condomínios e empreendimentos, garantindo qualidade e conformidade.</p></article>
     </div>
     <div class="areas4">
-      <div><h3>Construção Civil</h3><p>Obras comerciais, industriais, corporativas, residenciais e incorporações, com gestão rigorosa de cronogramas.</p></div>
-      <div><h3>Reformas e Adequações</h3><p>Modernização de empreendimentos, retrofit de edifícios existentes e adequação de instalações.</p></div>
-      <div><h3>Gerenciamento Técnico</h3><p>Gestão de cronogramas e orçamentos, controle de qualidade e coordenação de fornecedores.</p></div>
-      <div><h3>Consultoria Especializada</h3><p>Adequação às normas técnicas (ABNT), novas implantações e soluções práticas.</p></div>
+      <div class="rv"><h3>Construção Civil</h3><p>Obras comerciais, industriais, corporativas, residenciais e incorporações, com gestão rigorosa de cronogramas.</p></div>
+      <div class="rv"><h3>Reformas e Adequações</h3><p>Modernização de empreendimentos, retrofit de edifícios existentes e adequação de instalações.</p></div>
+      <div class="rv"><h3>Gerenciamento Técnico</h3><p>Gestão de cronogramas e orçamentos, controle de qualidade e coordenação de fornecedores.</p></div>
+      <div class="rv"><h3>Consultoria Especializada</h3><p>Adequação às normas técnicas (ABNT), novas implantações e soluções práticas.</p></div>
     </div>
   </div>
 </section>
@@ -177,10 +226,10 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset
   <div class="wrap">
     <h2 class="title">Diferenciais Competitivos</h2>
     <div class="dif">
-      <div><span class="n" aria-hidden="true">1</span><div><h3>Gestão Técnica Direta</h3><p>Todas as etapas são acompanhadas pelo responsável técnico, garantindo decisões rápidas, alinhamento preciso e total controle sobre o resultado final.</p></div></div>
-      <div><span class="n" aria-hidden="true">2</span><div><h3>Processos Eficientes</h3><p>Metodologia própria que otimiza tempo, elimina retrabalhos e garante entregas dentro do prazo.</p></div></div>
-      <div><span class="n" aria-hidden="true">3</span><div><h3>Atendimento Personalizado</h3><p>Flexibilidade para atender demandas específicas, com soluções sob medida para cada cliente e projeto.</p></div></div>
-      <div><span class="n" aria-hidden="true">4</span><div><h3>Segurança e Conformidade</h3><p>Equipe treinada conforme a NR 18, controle de EPIs conforme a NR 6 e execução de acordo com as normas ABNT.</p></div></div>
+      <div class="rv"><span class="n" aria-hidden="true">1</span><div><h3>Gestão Técnica Direta</h3><p>Todas as etapas são acompanhadas pelo responsável técnico, garantindo decisões rápidas, alinhamento preciso e total controle sobre o resultado final.</p></div></div>
+      <div class="rv"><span class="n" aria-hidden="true">2</span><div><h3>Processos Eficientes</h3><p>Metodologia própria que otimiza tempo, elimina retrabalhos e garante entregas dentro do prazo.</p></div></div>
+      <div class="rv"><span class="n" aria-hidden="true">3</span><div><h3>Atendimento Personalizado</h3><p>Flexibilidade para atender demandas específicas, com soluções sob medida para cada cliente e projeto.</p></div></div>
+      <div class="rv"><span class="n" aria-hidden="true">4</span><div><h3>Segurança e Conformidade</h3><p>Equipe treinada conforme a NR 18, controle de EPIs conforme a NR 6 e execução de acordo com as normas ABNT.</p></div></div>
     </div>
   </div>
 </section>
@@ -188,7 +237,8 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset
 <style>
 .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .case{background:var(--panel);display:flex;flex-direction:column}
-.case img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:3px solid var(--gold)}
+.case .ph{overflow:hidden;border-bottom:3px solid var(--gold)}
+.case img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .case .body{padding:22px 24px 26px}
 .tag{display:inline-block;background:var(--gold);color:#111;font-weight:700;font-size:13px;padding:3px 10px;margin-right:10px;white-space:nowrap}
 .case h3{display:inline;font-size:21px;vertical-align:middle}
@@ -200,19 +250,55 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset
 .dsr p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.5}
 @media(max-width:900px){.cases{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.dsr{grid-template-columns:minmax(0,1fr)}}
+/* Carrossel (com JavaScript): um case por vez */
+.js .cases{display:grid;grid-template-columns:minmax(0,1fr);gap:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.js .case{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
+.js .case.on{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s}
+.js .case .ph{border-bottom:0;border-right:3px solid var(--gold);min-height:460px;position:relative}
+.js .case .ph img{position:absolute;inset:0;height:100%;aspect-ratio:auto;-webkit-user-drag:none}
+.js .case.on .ph img{animation:kenburns 9s ease-out both}
+.js .case .body{padding:34px 34px 36px;display:flex;flex-direction:column;justify-content:center}
+.js .case h3{display:block;font-size:26px;margin-top:14px}
+.js .case .tag{align-self:flex-start}
+.js .case .dsr{grid-template-columns:minmax(0,1fr);gap:16px}
+.js .case .dsr p{font-size:15.5px}
+.car-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
+.car-ctrl button.arw{width:46px;height:46px;border:1px solid #5a4a26;background:transparent;color:var(--gold);border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:border-color .3s,background .3s}
+.car-ctrl button.arw:hover{border-color:var(--gold);background:rgba(201,165,74,.08)}
+.car-ctrl button.arw svg{width:20px;height:20px}
+.car-dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.car-dots button{width:26px;height:26px;border:0;background:transparent;cursor:pointer;padding:0;display:grid;place-items:center}
+.car-dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:#4a4a4a;transition:background .4s,transform .4s}
+.car-dots button[aria-current="true"]::before{background:var(--gold);transform:scale(1.25)}
+.car-count{color:var(--mute);font-size:14px;letter-spacing:.12em;min-width:5em;text-align:center}
+.car-ctrl button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media(max-width:900px){
+  .js .case{grid-template-columns:minmax(0,1fr)}
+  .js .case .ph{border-right:0;border-bottom:3px solid var(--gold);min-height:0;aspect-ratio:16/10}
+  .js .case .body{padding:22px 22px 26px;justify-content:flex-start}
+  .js .case h3{font-size:22px}
+  .js .case .dsr{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+}
+@media(max-width:520px){.js .case .dsr{grid-template-columns:minmax(0,1fr)}.car-count{display:none}.car-ctrl{gap:10px}}
 </style>
 <section class="band" id="cases">
   <div class="wrap">
     <h2 class="title">Cases de Sucesso <span>Resultados Concretos</span></h2>
-    <div class="cases">
-      <article class="case"><img src="assets/obras/ocean-beach-club.jpg" alt="Ocean Beach Club Alphaville após a adequação" loading="lazy"><div class="body"><span class="tag">OS 02.2025</span><h3>Ocean Beach Club Alphaville</h3><div class="meta">Residencial / Corporativo · Reforma e adequação de espaço</div><div class="dsr"><div><b>Desafio</b><p>Adequação ágil, sem interromper as atividades do local, em 20 dias corridos.</p></div><div><b>Solução</b><p>Planejamento por fases, cronograma semanal alinhado à operação e revezamento de turnos.</p></div><div><b>Resultado</b><p>Entrega no prazo, com qualidade técnica e mínimo impacto operacional.</p></div></div></div></article>
-      <article class="case"><img src="assets/obras/academia-gavioes.jpg" alt="Academia Gaviões finalizada" loading="lazy"><div class="body"><span class="tag">OS 01.2026</span><h3>Academia Gaviões</h3><div class="meta">Residencial / Fitness · Reforma e construção de espaço</div><div class="dsr"><div><b>Desafio</b><p>Adequação de ambiente com diversas equipes multidisciplinares.</p></div><div><b>Solução</b><p>Execução planejada com comunicação direta com os outros empreiteiros.</p></div><div><b>Resultado</b><p>Entrega no prazo, com qualidade técnica e mínimo impacto operacional.</p></div></div></div></article>
-      <article class="case"><img src="assets/obras/nls-copacabana.jpg" alt="Obra NLS Copacabana em andamento" loading="lazy"><div class="body"><span class="tag">OS 03.2026</span><h3>NLS Copacabana</h3><div class="meta">Corporativo / Incorporação · Execução de grande porte</div><div class="dsr"><div><b>Desafio</b><p>Alto volume, múltiplas frentes simultâneas e prazo rígido de entrega.</p></div><div><b>Solução</b><p>Gestão técnica direta, equipes segmentadas por área e controle semanal de avanço.</p></div><div><b>Resultado</b><p>Desenvolvimento dentro do cronograma, com qualidade e transparência.</p></div></div></div></article>
-      <article class="case"><img src="assets/obras/galpao-itaquaquecetuba.jpg" alt="Galpão em Itaquaquecetuba concluído" loading="lazy"><div class="body"><span class="tag">OS 04.2026</span><h3>Galpão Itaquaquecetuba</h3><div class="meta">Industrial · Obra de galpão corporativo</div><div class="dsr"><div><b>Desafio</b><p>Logística complexa e acesso restrito a materiais.</p></div><div><b>Solução</b><p>Cronograma adaptado à operação industrial e coordenação rigorosa de fornecedores.</p></div><div><b>Resultado</b><p>Obra concluída dentro do prazo e do orçamento estabelecidos.</p></div></div></div></article>
-      <article class="case"><img src="assets/obras/advanced-security.jpg" alt="Recepção da Advanced Security após a reforma" loading="lazy"><div class="body"><span class="tag">OS 012.2026</span><h3>Advanced Security</h3><div class="meta">Corporativo / Segurança · Fiscalização técnica de reforma</div><div class="dsr"><div><b>Desafio</b><p>Obra corporativa com exigência técnica elevada e requisitos do segmento.</p></div><div><b>Solução</b><p>Responsável técnico dedicado, vistorias programadas e registro fotográfico.</p></div><div><b>Resultado</b><p>Conformidade total com as especificações e entrega sem pendências.</p></div></div></div></article>
-      <article class="case"><img src="assets/obras/dome-residencial.jpg" alt="Estrutura de drywall na obra DOME Residencial" loading="lazy"><div class="body"><span class="tag">OS 014.2026</span><h3>DOME Residencial</h3><div class="meta">Residencial / Incorporação · Execução de grande porte</div><div class="dsr"><div><b>Desafio</b><p>Unidade residencial com alto padrão de acabamento e vistoria de qualidade.</p></div><div><b>Solução</b><p>Equipe especializada em acabamentos, com controle de qualidade em cada etapa.</p></div><div><b>Resultado</b><p>Entrega com acabamento premium e total satisfação do cliente.</p></div></div></div></article>
-      <article class="case"><img src="assets/obras/academia-gavioes-abrigo.jpg" alt="Fachada da Academia Gaviões com o abrigo externo de máquinas" loading="lazy"><div class="body"><span class="tag">OS 016.2026</span><h3>Academia Gaviões</h3><div class="meta">Residencial / Fitness · Abrigo externo de máquinas</div><div class="dsr"><div><b>Desafio</b><p>Expansão do escopo após a OS 01.2026, com novas demandas.</p></div><div><b>Solução</b><p>Conhecimento do ambiente aproveitado para uma execução ágil e assertiva.</p></div><div><b>Resultado</b><p>Cliente recorrente — reflexo da confiança construída na primeira entrega.</p></div></div></div></article>
-      <article class="case"><img src="assets/obras/decorado-ocean.jpg" alt="Apartamento Decorado Ocean com forro e iluminação finalizados" loading="lazy"><div class="body"><span class="tag">OS 017.2026</span><h3>Decorado Ocean</h3><div class="meta">Residencial / Alto Padrão · Acabamento premium</div><div class="dsr"><div><b>Desafio</b><p>Acabamentos em apartamento decorado com padrão de excelência elevado.</p></div><div><b>Solução</b><p>Equipe selecionada para acabamentos finos, com supervisão técnica em cada detalhe.</p></div><div><b>Resultado</b><p>Qualidade visual e técnica compatível com o alto padrão do empreendimento.</p></div></div></div></article>
+    <div class="cases" id="carrossel" aria-roledescription="carrossel" aria-label="Cases de Sucesso" tabindex="-1">
+      <article class="case"><div class="ph"><img src="assets/obras/ocean-beach-club.jpg" alt="Ocean Beach Club Alphaville após a adequação" loading="lazy"></div><div class="body"><span class="tag">OS 02.2025</span><h3>Ocean Beach Club Alphaville</h3><div class="meta">Residencial / Corporativo · Reforma e Adequação de Espaço</div><div class="dsr"><div><b>Desafio</b><p>Adequação ágil, sem interromper as atividades do local, em 20 dias corridos.</p></div><div><b>Solução</b><p>Planejamento por fases, cronograma semanal alinhado à operação e revezamento de turnos.</p></div><div><b>Resultado</b><p>Entrega no prazo, com qualidade técnica e mínimo impacto operacional.</p></div></div></div></article>
+      <article class="case"><div class="ph"><img src="assets/obras/academia-gavioes.jpg" alt="Academia Gaviões finalizada" loading="lazy"></div><div class="body"><span class="tag">OS 01.2026</span><h3>Academia Gaviões</h3><div class="meta">Residencial / Fitness · Reforma e Construção de Espaço</div><div class="dsr"><div><b>Desafio</b><p>Adequação de ambiente com diversas equipes multidisciplinares.</p></div><div><b>Solução</b><p>Execução planejada com comunicação direta com os outros empreiteiros.</p></div><div><b>Resultado</b><p>Entrega no prazo, com qualidade técnica e mínimo impacto operacional.</p></div></div></div></article>
+      <article class="case"><div class="ph"><img src="assets/obras/nls-copacabana.jpg" alt="Obra NLS Copacabana em andamento" loading="lazy"></div><div class="body"><span class="tag">OS 03.2026</span><h3>NLS Copacabana</h3><div class="meta">Corporativo / Incorporação · Execução de Grande Porte</div><div class="dsr"><div><b>Desafio</b><p>Alto volume, múltiplas frentes simultâneas e prazo rígido de entrega.</p></div><div><b>Solução</b><p>Gestão técnica direta, equipes segmentadas por área e controle semanal de avanço.</p></div><div><b>Resultado</b><p>Desenvolvimento dentro do cronograma, com qualidade e transparência.</p></div></div></div></article>
+      <article class="case"><div class="ph"><img src="assets/obras/galpao-itaquaquecetuba.jpg" alt="Galpão em Itaquaquecetuba concluído" loading="lazy"></div><div class="body"><span class="tag">OS 04.2026</span><h3>Galpão Itaquaquecetuba</h3><div class="meta">Industrial · Obra de Galpão Corporativo</div><div class="dsr"><div><b>Desafio</b><p>Logística complexa e acesso restrito a materiais.</p></div><div><b>Solução</b><p>Cronograma adaptado à operação industrial e coordenação rigorosa de fornecedores.</p></div><div><b>Resultado</b><p>Obra concluída dentro do prazo e do orçamento estabelecidos.</p></div></div></div></article>
+      <article class="case"><div class="ph"><img src="assets/obras/advanced-security.jpg" alt="Recepção da Advanced Security após a reforma" loading="lazy"></div><div class="body"><span class="tag">OS 012.2026</span><h3>Advanced Security</h3><div class="meta">Corporativo / Segurança · Fiscalização Técnica de Reforma</div><div class="dsr"><div><b>Desafio</b><p>Obra corporativa com exigência técnica elevada e requisitos do segmento.</p></div><div><b>Solução</b><p>Responsável técnico dedicado, vistorias programadas e registro fotográfico.</p></div><div><b>Resultado</b><p>Conformidade total com as especificações e entrega sem pendências.</p></div></div></div></article>
+      <article class="case"><div class="ph"><img src="assets/obras/dome-residencial.jpg" alt="Estrutura de drywall na obra DOME Residencial" loading="lazy"></div><div class="body"><span class="tag">OS 014.2026</span><h3>DOME Residencial</h3><div class="meta">Residencial / Incorporação · Execução de Grande Porte</div><div class="dsr"><div><b>Desafio</b><p>Unidade residencial com alto padrão de acabamento e vistoria de qualidade.</p></div><div><b>Solução</b><p>Equipe especializada em acabamentos, com controle de qualidade em cada etapa.</p></div><div><b>Resultado</b><p>Entrega com acabamento premium e total satisfação do cliente.</p></div></div></div></article>
+      <article class="case"><div class="ph"><img src="assets/obras/academia-gavioes-abrigo.jpg" alt="Fachada da Academia Gaviões com o abrigo externo de máquinas" loading="lazy"></div><div class="body"><span class="tag">OS 016.2026</span><h3>Academia Gaviões</h3><div class="meta">Residencial / Fitness · Abrigo Externo de Máquinas</div><div class="dsr"><div><b>Desafio</b><p>Expansão do escopo após a OS 01.2026, com novas demandas.</p></div><div><b>Solução</b><p>Conhecimento do ambiente aproveitado para uma execução ágil e assertiva.</p></div><div><b>Resultado</b><p>Cliente recorrente — reflexo da confiança construída na primeira entrega.</p></div></div></div></article>
+      <article class="case"><div class="ph"><img src="assets/obras/decorado-ocean.jpg" alt="Apartamento Decorado Ocean com forro e iluminação finalizados" loading="lazy"></div><div class="body"><span class="tag">OS 017.2026</span><h3>Decorado Ocean</h3><div class="meta">Residencial / Alto Padrão · Acabamento Premium</div><div class="dsr"><div><b>Desafio</b><p>Acabamentos em apartamento decorado com padrão de excelência elevado.</p></div><div><b>Solução</b><p>Equipe selecionada para acabamentos finos, com supervisão técnica em cada detalhe.</p></div><div><b>Resultado</b><p>Qualidade visual e técnica compatível com o alto padrão do empreendimento.</p></div></div></div></article>
+    </div>
+    <div class="car-ctrl no-js-hide">
+      <button class="arw prev" type="button" aria-label="Case anterior" aria-controls="carrossel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="car-dots"></div>
+      <span class="car-count" aria-live="polite"></span>
+      <button class="arw next" type="button" aria-label="Próximo case" aria-controls="carrossel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
   </div>
 </section>
@@ -233,25 +319,25 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
 <section class="band alt" id="clientes">
   <div class="wrap">
     <h2 class="title">Clientes Atendidos <span>2026</span></h2>
-    <div class="tbl">
+    <div class="tbl rv">
       <table>
         <thead><tr><th>OS</th><th>Cliente</th><th>Segmento</th><th>Descrição</th></tr></thead>
         <tbody>
-          <tr><td>OS 02.2025</td><td>Ocean Beach Club Alphaville</td><td>Residencial / Corporativo</td><td>Reforma e adequação de espaço</td></tr>
-          <tr><td>OS 01.2026</td><td>Academia Gaviões</td><td>Residencial / Fitness</td><td>Reforma e construção de espaço</td></tr>
-          <tr><td>OS 03.2026</td><td>NLS Copacabana</td><td>Corporativo / Incorporação</td><td>Execução de grande porte</td></tr>
-          <tr><td>OS 04.2026</td><td>Galpão Itaquaquecetuba</td><td>Industrial</td><td>Obra de galpão corporativo</td></tr>
-          <tr><td>OS 05.2026</td><td>Mais Viver</td><td>Condominial</td><td>Fiscalização de obra condominial</td></tr>
-          <tr><td>OS 012.2026</td><td>Advanced Security</td><td>Corporativo / Segurança</td><td>Fiscalização técnica de reforma</td></tr>
-          <tr><td>OS 014.2026</td><td>DOME Residencial</td><td>Residencial / Incorporação</td><td>Execução de grande porte</td></tr>
-          <tr><td>OS 016.2026</td><td>Academia Gaviões</td><td>Residencial / Fitness</td><td>Abrigo externo de máquinas</td></tr>
-          <tr><td>OS 017.2026</td><td>Decorado Ocean</td><td>Residencial / Alto Padrão</td><td>Apartamento decorado — acabamento premium</td></tr>
+          <tr><td>OS 02.2025</td><td>Ocean Beach Club Alphaville</td><td>Residencial / Corporativo</td><td>Reforma e Adequação de Espaço</td></tr>
+          <tr><td>OS 01.2026</td><td>Academia Gaviões</td><td>Residencial / Fitness</td><td>Reforma e Construção de Espaço</td></tr>
+          <tr><td>OS 03.2026</td><td>NLS Copacabana</td><td>Corporativo / Incorporação</td><td>Execução de Grande Porte</td></tr>
+          <tr><td>OS 04.2026</td><td>Galpão Itaquaquecetuba</td><td>Industrial</td><td>Obra de Galpão Corporativo</td></tr>
+          <tr><td>OS 05.2026</td><td>Mais Viver</td><td>Condominial</td><td>Fiscalização de Obra Condominial</td></tr>
+          <tr><td>OS 012.2026</td><td>Advanced Security</td><td>Corporativo / Segurança</td><td>Fiscalização Técnica de Reforma</td></tr>
+          <tr><td>OS 014.2026</td><td>DOME Residencial</td><td>Residencial / Incorporação</td><td>Execução de Grande Porte</td></tr>
+          <tr><td>OS 016.2026</td><td>Academia Gaviões</td><td>Residencial / Fitness</td><td>Abrigo Externo de Máquinas</td></tr>
+          <tr><td>OS 017.2026</td><td>Decorado Ocean</td><td>Residencial / Alto Padrão</td><td>Apartamento Decorado — Acabamento Premium</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="foot-note">Ordens de serviço · clientes recorrentes · múltiplos segmentos</p>
-    <div class="rel">
-      <p><strong>Parcerias estratégicas de longo prazo.</strong> A K.C Construções constrói mais do que obras — constrói relações de confiança. Cada cliente é tratado como parceiro de jornada, com quem compartilhamos planejamento, decisões e resultados.</p>
+    <p class="foot-note">Ordens de Serviço · Clientes Recorrentes · Múltiplos Segmentos</p>
+    <div class="rel rv">
+      <p><strong>Parcerias Estratégicas de Longo Prazo.</strong> A K.C Construções constrói mais do que obras — constrói relações de confiança. Cada cliente é tratado como parceiro de jornada, com quem compartilhamos planejamento, decisões e resultados.</p>
       <p>Grande parte dos contratos surge de relacionamentos contínuos e indicações espontâneas. Mantemos acompanhamento e suporte pós-obra. Depoimentos e referências estão disponíveis mediante solicitação.</p>
     </div>
   </div>
@@ -280,14 +366,60 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
     <p class="slogan">"Simples e Resolutivo."</p>
     <p class="lead">Envie seu projeto ou fale com o nosso comercial. A K.C está preparada para ser seu parceiro técnico na execução de obras que exigem excelência, segurança e resultados mensuráveis.</p>
     <div class="ch">
-      <a href="https://wa.me/5511941385794?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20K.C%20Constru%C3%A7%C3%B5es%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><small>Comercial</small><span>(11) 9.4138-5794</span></a>
-      <a href="mailto:kcconstrucoes@hotmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><small>E-mail</small><span>kcconstrucoes@hotmail.com</span></a>
-      <a href="https://www.instagram.com/_kc.construcoes/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><small>Instagram</small><span>@_kc.construcoes</span></a>
-      <a href="https://www.linkedin.com/company/kc-construcoes-reformas-adequacoes/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><small>LinkedIn</small><span>kc-construcoes-reformas-adequacoes</span></a>
+      <a class="rv" href="https://wa.me/5511941385794?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20K.C%20Constru%C3%A7%C3%B5es%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><small>Comercial</small><span>(11) 9.4138-5794</span></a>
+      <a class="rv" href="mailto:kcconstrucoes@hotmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><small>E-mail</small><span>kcconstrucoes@hotmail.com</span></a>
+      <a class="rv" href="https://www.instagram.com/_kc.construcoes/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><small>Instagram</small><span>@_kc.construcoes</span></a>
+      <a class="rv" href="https://www.linkedin.com/company/kc-construcoes-reformas-adequacoes/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><small>LinkedIn</small><span>kc-construcoes-reformas-adequacoes</span></a>
     </div>
     <p class="where">Atuação em Cajamar, Barueri, Santana de Parnaíba e região.</p>
   </div>
 </section>
+
+<style>
+.orc .wrap{max-width:980px}
+.orc .intro{color:var(--mute);margin:-14px 0 30px;max-width:46em}
+.frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;background:var(--panel);border-top:6px solid var(--gold);padding:clamp(22px,3.5vw,38px)}
+.frm .full{grid-column:1/-1}
+.frm label{display:block;font-weight:700;font-size:15px;margin-bottom:7px;letter-spacing:.02em}
+.frm label i{font-style:normal;color:var(--gold)}
+.frm label small{font-weight:400;color:var(--mute);font-size:13px}
+.frm input,.frm select,.frm textarea{width:100%;min-height:50px;padding:12px 14px;background:#141414;border:1px solid var(--line);border-radius:3px;color:var(--ink);font:inherit;font-size:16px;transition:border-color .25s,box-shadow .25s}
+.frm textarea{min-height:120px;resize:vertical}
+.frm select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.frm input:focus,.frm select:focus,.frm textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,165,74,.22)}
+.frm .err input,.frm .err select{border-color:#d9705f}
+.frm .msg{display:none;color:#e89a8c;font-size:14px;margin-top:6px}
+.frm .err .msg{display:block}
+.frm .send{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:6px}
+.frm button.btn{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px}
+.frm button.btn svg{width:20px;height:20px}
+.frm .note{margin:0;color:var(--mute);font-size:14px}
+@media(max-width:640px){.frm{grid-template-columns:minmax(0,1fr)}.frm button.btn{width:100%}}
+</style>
+<section class="band orc" id="orcamento">
+  <div class="wrap">
+    <h2 class="title">Solicitar Orçamento <span>Cotação sem Compromisso</span></h2>
+    <p class="intro">Preencha os dados abaixo e envie direto para o nosso comercial. Retornamos com a proposta para a sua obra.</p>
+    <form class="frm rv" id="form-orc" novalidate>
+      <div><label for="f-nome">Nome <i aria-hidden="true">*</i></label><input id="f-nome" name="nome" autocomplete="name" required aria-describedby="m-nome"><div class="msg" id="m-nome">Informe o seu nome.</div></div>
+      <div><label for="f-tel">Telefone/WhatsApp <i aria-hidden="true">*</i></label><input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required aria-describedby="m-tel"><div class="msg" id="m-tel">Informe um telefone com DDD.</div></div>
+      <div><label for="f-email">E-mail <small>(opcional)</small></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="nome@empresa.com.br" aria-describedby="m-email"><div class="msg" id="m-email">Confira o e-mail informado.</div></div>
+      <div><label for="f-tipo">Tipo de Serviço</label>
+        <select id="f-tipo" name="tipo">
+          <option value="">Selecione</option>
+          <option>Forro de Drywall</option><option>Divisórias de Drywall</option><option>Isolamento Acústico</option><option>Sancas</option><option>Gesso Liso</option><option>Chapisco e Reboco</option><option>Assentamento de Piso e Azulejos</option><option>Fiscalização Condominial</option><option>Outro</option>
+        </select></div>
+      <div class="full"><label for="f-mun">Município da Obra</label><input id="f-mun" name="municipio" list="municipios" autocomplete="address-level2" placeholder="Ex.: Cajamar"><datalist id="municipios"><option value="Cajamar"><option value="Barueri"><option value="Santana de Parnaíba"><option value="Alphaville"><option value="Outro"></datalist></div>
+      <div class="full"><label for="f-desc">Descreva a Obra <small>(opcional)</small></label><textarea id="f-desc" name="descricao" placeholder="Tipo de ambiente, metragem aproximada, prazo desejado…"></textarea></div>
+      <div class="full send">
+        <button class="btn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Enviar pelo WhatsApp</button>
+        <p class="note">Sua solicitação será enviada pelo WhatsApp do Comercial — (11) 9.4138-5794. Os dados não ficam armazenados no site.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
 
 <style>
 .foot{border-top:1px solid #2c2c2c;padding:22px max(5vw,18px);color:#9a9a9a;font-size:14px}
@@ -302,6 +434,122 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
   </div>
 </footer>
 
-<script>{const a=document.getElementById('ano');if(a)a.textContent=new Date().getFullYear();}</script>
+<script>
+(function(){
+  var ano=document.getElementById('ano');if(ano)ano.textContent=new Date().getFullYear();
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pages=[].slice.call(document.querySelectorAll('main>section'));
+  var ids=pages.map(function(p){return p.id});
+  var links=[].slice.call(document.querySelectorAll('.top a[href^="#"]'));
+  var menu=document.getElementById('menu'),kebab=document.querySelector('.kebab');
+
+  // escalonamento do fade-up dentro de cada grupo
+  pages.forEach(function(p){[].slice.call(p.querySelectorAll('.rv')).forEach(function(el){
+    var sib=[].slice.call(el.parentNode.children).filter(function(c){return c.classList.contains('rv')});
+    el.style.setProperty('--i',sib.indexOf(el));
+  })});
+
+  // ---------- Menu do celular (⋮) ----------
+  function closeMenu(){menu.classList.remove('open');kebab.setAttribute('aria-expanded','false');kebab.setAttribute('aria-label','Abrir menu')}
+  kebab.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=!menu.classList.contains('open');
+    menu.classList.toggle('open',open);
+    kebab.setAttribute('aria-expanded',open);kebab.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+  });
+  document.addEventListener('click',function(e){if(menu.classList.contains('open')&&!menu.contains(e.target))closeMenu()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){closeMenu();kebab.focus()}});
+
+  // ---------- Páginas por # ----------
+  var current=null;
+  function show(){
+    var id=decodeURIComponent(location.hash.slice(1));
+    if(ids.indexOf(id)<0)id='inicio';
+    closeMenu();
+    if(id===current){window.scrollTo(0,0);return}
+    current=id;
+    pages.forEach(function(p){p.classList.toggle('on',p.id===id)});
+    links.forEach(function(a){
+      if(a.getAttribute('href')==='#'+id&&!a.classList.contains('brand'))a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+    hero.toggle(id==='inicio');car.toggle(id==='cases');
+  }
+
+  // ---------- Slideshow do Início ----------
+  var hero=(function(){
+    var imgs=[].slice.call(document.querySelectorAll('.show .frame img')),dots=document.querySelector('.show .dots'),i=0,t=null;
+    imgs.forEach(function(){dots.appendChild(document.createElement('span'))});
+    var ds=[].slice.call(dots.children);
+    function go(n){imgs[i].classList.remove('on');ds[i].classList.remove('on');i=(n+imgs.length)%imgs.length;imgs[i].classList.add('on');ds[i].classList.add('on')}
+    go(0);
+    return{toggle:function(on){clearInterval(t);t=null;if(on&&!calm)t=setInterval(function(){go(i+1)},5000)}};
+  })();
+
+  // ---------- Carrossel de Cases ----------
+  var car=(function(){
+    var box=document.getElementById('carrossel'),slides=[].slice.call(box.querySelectorAll('.case'));
+    var dotsBox=document.querySelector('.car-dots'),count=document.querySelector('.car-count'),i=0,t=null,active=false,hover=false;
+    var pad=function(n){return(n<10?'0':'')+n};
+    slides.forEach(function(s,k){
+      s.setAttribute('role','group');s.setAttribute('aria-roledescription','slide');s.setAttribute('aria-label',(k+1)+' de '+slides.length);
+      var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ver case '+(k+1)+': '+s.querySelector('h3').textContent);
+      b.addEventListener('click',function(){go(k);restart()});dotsBox.appendChild(b);
+    });
+    var dots=[].slice.call(dotsBox.children);
+    function go(n){
+      i=(n+slides.length)%slides.length;
+      slides.forEach(function(s,k){var on=k===i;s.classList.toggle('on',on);s.setAttribute('aria-hidden',!on);s.inert=!on});
+      dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false')});
+      count.textContent=pad(i+1)+' / '+pad(slides.length);
+    }
+    function restart(){clearInterval(t);t=null;if(active&&!hover&&!calm)t=setInterval(function(){go(i+1)},7000)}
+    document.querySelector('.car-ctrl .prev').addEventListener('click',function(){go(i-1);restart()});
+    document.querySelector('.car-ctrl .next').addEventListener('click',function(){go(i+1);restart()});
+    var zone=box.parentNode;
+    zone.addEventListener('mouseenter',function(){hover=true;restart()});
+    zone.addEventListener('mouseleave',function(){hover=false;restart()});
+    zone.addEventListener('focusin',function(){hover=true;restart()});
+    zone.addEventListener('focusout',function(){hover=false;restart()});
+    document.addEventListener('keydown',function(e){
+      if(!active||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+      if(e.key==='ArrowLeft'){go(i-1);restart()}else if(e.key==='ArrowRight'){go(i+1);restart()}
+    });
+    // arrastar com o dedo
+    var x0=null,y0=null;
+    box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+    box.addEventListener('touchend',function(e){
+      if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+      if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){go(dx<0?i+1:i-1);restart()}
+    },{passive:true});
+    go(0);
+    return{toggle:function(on){active=on;restart()}};
+  })();
+
+  window.addEventListener('hashchange',show);
+  show();
+
+  // ---------- Formulário de orçamento → WhatsApp ----------
+  var f=document.getElementById('form-orc');
+  function mark(input,bad){input.parentNode.classList.toggle('err',bad);input.setAttribute('aria-invalid',bad?'true':'false');return bad}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=f.nome,tel=f.telefone,email=f.email,bad=[];
+    if(mark(nome,!nome.value.trim()))bad.push(nome);
+    if(mark(tel,tel.value.replace(/\D/g,'').length<10))bad.push(tel);
+    if(mark(email,!!email.value.trim()&&!email.checkValidity()))bad.push(email);
+    if(bad.length){bad[0].focus();return}
+    var v=function(el){return el.value.trim()||'Não informado'};
+    var msg=['Solicitação de Orçamento — Site K.C','',
+      'Nome: '+v(nome),'Telefone/WhatsApp: '+v(tel),'E-mail: '+v(email),
+      'Tipo de Serviço: '+v(f.tipo),'Município da Obra: '+v(f.municipio),'Descrição da Obra: '+v(f.descricao)].join('\n');
+    var url='https://wa.me/5511941385794?text='+encodeURIComponent(msg);
+    var w=window.open(url,'_blank');
+    if(w)w.opener=null;else location.href=url;
+  });
+  [f.nome,f.telefone,f.email].forEach(function(el){el.addEventListener('input',function(){if(el.parentNode.classList.contains('err'))mark(el,false)})});
+})();
+</script>
 </body>
 </html>
