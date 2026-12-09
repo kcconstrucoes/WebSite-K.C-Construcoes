@@ -11,6 +11,7 @@ assets/kc-simbolo.png      → símbolo KK (cabeçalho, rodapé e ícone da aba)
 assets/hero-kc.jpg         → imagem da abertura
 assets/quem-somos.jpg      → imagem da seção Quem Somos
 assets/obras/*.jpg         → uma foto por case de obra
+assets/clientes/           → logotipos dos clientes (painel "Empresas que Confiam na K.C")
 README.md                  → este arquivo
 ```
 
@@ -54,7 +55,23 @@ A aba Cases mostra os cases na "Vitrine Central": o case ativo grande no meio, o
    - dentro de `<div class="cap">` (a legenda sobre a foto): o número da OS (`<span class="tag">`) e o nome da obra (`<h3>`);
    - dentro de `<div class="body">`: a linha de segmento/descrição (`<div class="meta">`) e os textos de Desafio, Solução e Resultado.
 4. Pronto: os traços indicadores, as setas, os vizinhos laterais e o painel de baixo se ajustam sozinhos.
-5. Se quiser, acrescente a linha da OS na tabela de Clientes (com os `data-label` de cada célula, usados nos cartões do celular) e atualize os contadores no topo da aba Clientes (`data-n="..."` e o número visível).
+5. Se quiser, acrescente a linha da OS em `CLIENTES_POR_ANO` (veja abaixo).
+
+## Dados editáveis (início do script)
+
+No fim do `index.html` há um bloco marcado **DADOS DO SITE — edite aqui**. Tudo o que muda com frequência fica nele:
+
+- **`PROPOSTAS_POR_ANO` e `ORDENS_POR_ANO`:** números por ano dos contadores da aba Clientes. O total grande é a soma automática dos anos, e a linha pequena "2023: 1 · 2024: 11 · …" também é gerada sozinha. Para um ano novo, acrescente `2027: 5,` por exemplo.
+- **`METRAGEM`:** metragem executada de cada serviço, exibida nos cartões da aba Serviços. O campo `servico` tem de ser igual ao título do cartão. Use ponto como separador decimal (ex.: `9068.22`). Com `valor: null`, o cartão fica sem contador. `CASAS_DECIMAIS` define se aparece `9.068 m²` (0) ou `9.068,22 m²` (2).
+- **`CLIENTES_POR_ANO`:** linhas da tabela de clientes, no formato `['OS', 'Cliente', 'Segmento', 'Descrição']`. Para incluir 2025, copie o bloco `2026: [ … ]`, troque para `2025` e preencha as linhas. O botão "2025" aparece sozinho. Só aparecem botões dos anos que têm clientes.
+- **`LOGOTIPOS`:** lista do painel "Empresas que Confiam na K.C".
+
+## Como adicionar um logotipo de cliente
+
+1. Salve o logotipo em `assets/clientes/`, de preferência em PNG com fundo transparente ou em SVG, e com um nome simples, sem espaços nem acentos (ex.: `mais-viver.png`).
+2. No bloco **DADOS DO SITE**, em `LOGOTIPOS`, procure o cliente e preencha o arquivo: `{ nome: 'Mais Viver', arquivo: 'mais-viver.png' }`.
+3. Para um cliente novo, acrescente uma linha `{ nome: 'Nome do Cliente', arquivo: 'arquivo.png' },`.
+4. Pronto. O logotipo aparece em tons de cinza e fica colorido ao passar o mouse. Enquanto o arquivo estiver vazio ou não existir na pasta, o cartão mostra o nome do cliente em texto.
 
 ## Publicação
 
