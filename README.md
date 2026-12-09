@@ -11,7 +11,7 @@ assets/kc-simbolo.png      → símbolo KK (cabeçalho, rodapé e ícone da aba)
 assets/hero-kc.jpg         → imagem da abertura
 assets/quem-somos.jpg      → imagem da seção Quem Somos
 assets/obras/*.jpg         → uma foto por case de obra
-assets/clientes/           → logotipos dos clientes (painel "Empresas que Confiam na K.C")
+assets/clientes/*.jpg      → logotipos dos Principais Clientes (16:10)
 README.md                  → este arquivo
 ```
 
@@ -63,15 +63,16 @@ No fim do `index.html` há um bloco marcado **DADOS DO SITE — edite aqui**. Tu
 
 - **`PROPOSTAS_POR_ANO` e `ORDENS_POR_ANO`:** números por ano dos contadores da aba Clientes. O total grande é a soma automática dos anos, e a linha pequena "2023: 1 · 2024: 11 · …" também é gerada sozinha. Para um ano novo, acrescente `2027: 5,` por exemplo.
 - **`METRAGEM`:** metragem executada de cada serviço, exibida nos cartões da aba Serviços. O campo `servico` tem de ser igual ao título do cartão. Use ponto como separador decimal (ex.: `9068.22`). Com `valor: null`, o cartão fica sem contador. `CASAS_DECIMAIS` define se aparece `9.068 m²` (0) ou `9.068,22 m²` (2).
-- **`CLIENTES_POR_ANO`:** linhas da tabela de clientes, no formato `['OS', 'Cliente', 'Segmento', 'Descrição']`. Para incluir 2025, copie o bloco `2026: [ … ]`, troque para `2025` e preencha as linhas. O botão "2025" aparece sozinho. Só aparecem botões dos anos que têm clientes.
-- **`LOGOTIPOS`:** lista do painel "Empresas que Confiam na K.C".
+- **`ANO_ATUAL` e `CLIENTES_DO_ANO`:** tabela "Clientes Atendidos" da aba Clientes, no formato `['OS', 'Cliente', 'Segmento', 'Descrição']`. O ano aparece no título e no botão do painel. Na virada do ano, troque `ANO_ATUAL` (ex.: `2027`) e zere a lista, deixando só `[ ]`, para recomeçar.
+- **`PRINCIPAIS_CLIENTES`:** painel "Empresas que Confiam na K.C" (botão "Principais Clientes"). Ele é independente da tabela.
 
-## Como adicionar um logotipo de cliente
+## Como adicionar um cliente em "Principais Clientes"
 
-1. Salve o logotipo em `assets/clientes/`, de preferência em PNG com fundo transparente ou em SVG, e com um nome simples, sem espaços nem acentos (ex.: `mais-viver.png`).
-2. No bloco **DADOS DO SITE**, em `LOGOTIPOS`, procure o cliente e preencha o arquivo: `{ nome: 'Mais Viver', arquivo: 'mais-viver.png' }`.
-3. Para um cliente novo, acrescente uma linha `{ nome: 'Nome do Cliente', arquivo: 'arquivo.png' },`.
-4. Pronto. O logotipo aparece em tons de cinza e fica colorido ao passar o mouse. Enquanto o arquivo estiver vazio ou não existir na pasta, o cartão mostra o nome do cliente em texto.
+1. Prepare a imagem do logotipo no formato 16:10 (ex.: 640 × 400 px), com o fundo da própria marca. Use JPG ou PNG e um nome simples, sem espaços nem acentos (ex.: `construtora-exemplo.jpg`).
+2. Suba a imagem para a pasta `assets/clientes/`. No GitHub: abra a pasta, clique em **Add file → Upload files** e confirme.
+3. No `index.html`, no bloco **DADOS DO SITE**, acrescente uma linha na lista `PRINCIPAIS_CLIENTES`:
+   `{ arquivo: 'construtora-exemplo.jpg', nome: 'Construtora Exemplo' },`
+4. Pronto. O cartão aparece com o logotipo em cima e o nome embaixo, e entra na animação em ordem sorteada. Para tirar um cliente, apague a linha dele (e, se quiser, a imagem).
 
 ## Publicação
 
