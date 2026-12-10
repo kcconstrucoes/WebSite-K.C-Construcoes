@@ -55,13 +55,13 @@ A aba Cases mostra os cases na "Vitrine Central": o case ativo grande no meio, o
    - dentro de `<div class="cap">` (a legenda sobre a foto): o número da OS (`<span class="tag">`) e o nome da obra (`<h3>`);
    - dentro de `<div class="body">`: a linha de segmento/descrição (`<div class="meta">`) e os textos de Desafio, Solução e Resultado.
 4. Pronto: os traços indicadores, as setas, os vizinhos laterais e o painel de baixo se ajustam sozinhos.
-5. Se quiser, acrescente a linha da OS em `CLIENTES_POR_ANO` (veja abaixo).
+5. Se quiser, acrescente a linha da OS em `CLIENTES_DO_ANO` (veja abaixo).
 
 ## Dados editáveis (início do script)
 
 No fim do `index.html` há um bloco marcado **DADOS DO SITE — edite aqui**. Tudo o que muda com frequência fica nele:
 
-- **`PROPOSTAS_POR_ANO` e `ORDENS_POR_ANO`:** números por ano dos contadores da aba Clientes. O total grande é a soma automática dos anos, e a linha pequena "2023: 1 · 2024: 11 · …" também é gerada sozinha. Para um ano novo, acrescente `2027: 5,` por exemplo.
+- **`PROPOSTAS_TOTAL` e `ORDENS_TOTAL`:** números dos contadores "Propostas Emitidas" e "Ordens de Serviço Emitidas" da aba Clientes. Para atualizar, basta trocar o número (ex.: `var PROPOSTAS_TOTAL = 52;`). A contagem animada usa o valor novo automaticamente.
 - **`METRAGEM`:** metragem executada de cada serviço, exibida nos cartões da aba Serviços. O campo `servico` tem de ser igual ao título do cartão. Use ponto como separador decimal (ex.: `9068.22`). Com `valor: null`, o cartão fica sem contador. `CASAS_DECIMAIS` define se aparece `9.068 m²` (0) ou `9.068,22 m²` (2).
 - **`ANO_ATUAL` e `CLIENTES_DO_ANO`:** tabela "Clientes Atendidos" da aba Clientes, no formato `['OS', 'Cliente', 'Segmento', 'Descrição']`. O ano aparece no título e no botão do painel. Na virada do ano, troque `ANO_ATUAL` (ex.: `2027`) e zere a lista, deixando só `[ ]`, para recomeçar.
 - **`PRINCIPAIS_CLIENTES`:** painel "Empresas que Confiam na K.C" (botão "Principais Clientes"). Ele é independente da tabela.
