@@ -432,7 +432,8 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
 }
 /* Contadores */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:28px}
-.stat{background:var(--panel);border-top:6px solid var(--gold);padding:22px 20px;text-align:center}
+@media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stat{background:var(--panel);border-top:6px solid var(--gold);padding:22px 20px;text-align:center;display:flex;flex-direction:column;justify-content:center}
 .stat b{display:block;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--gold2);font-variant-numeric:tabular-nums}
 .stat span{display:block;margin-top:8px;font-size:17px;font-weight:700}
 .stat small{display:block;margin-top:6px;color:#8f8f8f;font-size:13.5px;line-height:1.45}
@@ -461,8 +462,8 @@ td:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
   <div class="wrap">
     <h2 class="title">Clientes Atendidos <span class="cl-ano">2026</span></h2>
     <div class="stats">
-      <div class="stat rv"><b data-n="0" data-total="propostas">0</b><span>Propostas Emitidas</span><small data-anos="propostas"></small></div>
-      <div class="stat rv"><b data-n="0" data-total="ordens">0</b><span>Ordens de Serviço Emitidas</span><small data-anos="ordens"></small></div>
+      <div class="stat rv"><b data-n="0" data-total="propostas">0</b><span>Propostas Emitidas</span></div>
+      <div class="stat rv"><b data-n="0" data-total="ordens">0</b><span>Ordens de Serviço Emitidas</span></div>
       <div class="stat rv"><b data-n="4">4</b><span>Segmentos de Atuação</span><small>Residencial · Corporativo · Comercial · Industrial</small></div>
     </div>
     <div class="cl-tabs rv" role="tablist" aria-label="Clientes">
@@ -614,9 +615,9 @@ footer.foot{padding-bottom:calc(22px + 76px + env(safe-area-inset-bottom))}
    DADOS DO SITE — edite aqui
    ===================================================================== */
 
-// Propostas e Ordens de Serviço por ano. O total é a soma automática.
-var PROPOSTAS_POR_ANO = { 2023: 1, 2024: 11, 2025: 4, 2026: 33 };
-var ORDENS_POR_ANO    = { 2023: 1, 2024: 5,  2025: 2, 2026: 24 };
+// Totais dos contadores da aba Clientes. Para atualizar, troque só o número.
+var PROPOSTAS_TOTAL = 49;
+var ORDENS_TOTAL    = 32;
 
 // Metragem executada por serviço (o nome tem de ser igual ao título do cartão).
 // Deixe valor: null para não mostrar o contador.
@@ -818,14 +819,11 @@ var PRINCIPAIS_CLIENTES = [
     function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/ms,1),v=n*(1-Math.pow(1-p,3));el.textContent=fmt(p<1?(d?v:Math.floor(v)):n,d);if(p<1)requestAnimationFrame(step)}
     requestAnimationFrame(step);
   }
-  function soma(o){var t=0;for(var k in o)t+=+o[k]||0;return t}
-  function porAno(o){return Object.keys(o).sort().map(function(a){return a+': '+o[a]}).join(' · ')}
 
   // ---------- Contadores da aba Clientes ----------
   var counters=(function(){
-    var fontes={propostas:PROPOSTAS_POR_ANO,ordens:ORDENS_POR_ANO};
-    [].slice.call(document.querySelectorAll('.stat [data-total]')).forEach(function(b){var n=soma(fontes[b.dataset.total]);b.dataset.n=n;b.textContent=fmt(n,0)});
-    [].slice.call(document.querySelectorAll('.stat [data-anos]')).forEach(function(s){s.textContent=porAno(fontes[s.dataset.anos])});
+    var totais={propostas:PROPOSTAS_TOTAL,ordens:ORDENS_TOTAL};
+    [].slice.call(document.querySelectorAll('.stat [data-total]')).forEach(function(b){var n=+totais[b.dataset.total]||0;b.dataset.n=n;b.textContent=fmt(n,0)});
     var els=[].slice.call(document.querySelectorAll('.stat b[data-n]'));
     return{run:function(){els.forEach(function(el){countUp(el,+el.dataset.n,1400)})}};
   })();
